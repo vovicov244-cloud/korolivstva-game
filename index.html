@@ -15,9 +15,9 @@
         /* --- ІГРОВЕ ПОЛЕ --- */
         #game-wrapper {
             width: 1920px; height: 1080px;
-            transform: scale(0.7); /* Масштаб для браузера */
+            transform: scale(0.7);
             transform-origin: center center;
-            margin-bottom: -150px; /* Щоб не було порожнього місця знизу */
+            margin-bottom: -150px;
         }
 
         #game-container {
@@ -53,13 +53,11 @@
         .circle-name { position: absolute; bottom: -32px; font-size: 15px; background: #0a0500; padding: 4px 14px; border-radius: 8px; border: 2px solid #8b6914; color: #d4af37; white-space: nowrap; }
         .avatar-initial { font-size: 60px; color: #d4af37; font-weight: 900; }
 
-        /* Класи */
         .player-circle[data-class="atk"] { border-color: #ff6b35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
         .player-circle[data-class="def"] { border-color: #4ecdc4; box-shadow: 0 0 20px rgba(78, 205, 196, 0.5); }
         .player-circle[data-class="mag"] { border-color: #a06cd5; box-shadow: 0 0 20px rgba(160, 108, 213, 0.5); }
         .player-circle.my-turn { animation: pulse 1.5s infinite; border-color: #ffd700; }
         @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-        .player-circle.power-ready { border-color: #ff00ff; box-shadow: 0 0 40px #ff00ff; }
 
         .card-slot { width: 110px; height: 145px; border: 3px solid #8b6914; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(20, 10, 5, 0.9); opacity: 0.3; transition: 0.3s; }
         .card-slot.played { opacity: 1; border-color: #ffd700; box-shadow: 0 0 20px #ffd700; }
@@ -105,6 +103,11 @@
         .btn.attack { background: linear-gradient(180deg, #ff6b35, #b33000); color: white; }
         .btn.defend { background: linear-gradient(180deg, #4ecdc4, #1a887f); color: white; }
         .btn.magic { background: linear-gradient(180deg, #a06cd5, #5c2e8a); color: white; }
+        
+        .input-name {
+            padding: 12px; font-size: 18px; border-radius: 8px; border: 2px solid #8b6914;
+            background: #0a0500; color: #ffd700; font-family: 'Cinzel', serif;
+        }
     </style>
 </head>
 <body>
@@ -130,14 +133,14 @@
                             <div class="player-block" id="block-p1">
                                 <div class="player-circle" id="p1-circle">
                                     <div class="avatar-initial" id="p1-avatar">?</div>
-                                    <div class="circle-name" id="p1-name">Гравець 1</div>
+                                    <div class="circle-name" id="p1-name">Очікування...</div>
                                 </div>
                                 <div class="card-slot" id="p1-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
                             <div class="player-block" id="block-p3">
                                 <div class="player-circle" id="p3-circle">
                                     <div class="avatar-initial" id="p3-avatar">?</div>
-                                    <div class="circle-name" id="p3-name">Гравець 3</div>
+                                    <div class="circle-name" id="p3-name">Очікування...</div>
                                 </div>
                                 <div class="card-slot" id="p3-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
@@ -159,14 +162,14 @@
                             <div class="player-block" id="block-p2">
                                 <div class="player-circle" id="p2-circle">
                                     <div class="avatar-initial" id="p2-avatar">?</div>
-                                    <div class="circle-name" id="p2-name">Гравець 2</div>
+                                    <div class="circle-name" id="p2-name">Очікування...</div>
                                 </div>
                                 <div class="card-slot" id="p2-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
                             <div class="player-block" id="block-p4">
                                 <div class="player-circle" id="p4-circle">
                                     <div class="avatar-initial" id="p4-avatar">?</div>
-                                    <div class="circle-name" id="p4-name">Гравець 4</div>
+                                    <div class="circle-name" id="p4-name">Очікування...</div>
                                 </div>
                                 <div class="card-slot" id="p4-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
@@ -211,14 +214,16 @@
             </div>
 
             <div class="log-box" id="log">
-                <div>📜 Хроніки королівства... v2.0 (Web Version)</div>
+                <div>📜 Хроніки королівства... v2.1 (Multiplayer Simulation)</div>
             </div>
         </div>
     </div>
 
     <!-- ПАНЕЛЬ КЕРУВАННЯ -->
     <div class="controls-panel">
-        <button class="btn" onclick="addBot()">🤖 Додати бота</button>
+        <!-- Форма входу -->
+        <input type="text" id="playerNameInput" class="input-name" placeholder="Введіть нік..." maxlength="12">
+        <button class="btn" onclick="joinGame()">⚜️ Доєднатися</button>
         
         <span style="color: #8b6914;">|</span>
         
@@ -228,21 +233,20 @@
         
         <span style="color: #8b6914;">|</span>
 
-        <button class="btn" onclick="drawCard()" id="btn-draw">🎴 Карта</button>
-        <button class="btn" onclick="drawPower()" id="btn-power" style="background: linear-gradient(180deg, #ff00ff, #990099); color: white;">⚡ Карта+</button>
-        <button class="btn" onclick="skipTurn()" id="btn-skip" style="background: #555;">🧊 Пропуск</button>
+        <button class="btn" onclick="drawCard()" id="btn-draw" disabled>🎴 Карта</button>
+        <button class="btn" onclick="drawPower()" id="btn-power" style="background: linear-gradient(180deg, #ff00ff, #990099); color: white;" disabled>⚡ Карта+</button>
+        <button class="btn" onclick="skipTurn()" id="btn-skip" style="background: #555;" disabled>🧊 Пропуск</button>
     </div>
 
     <script>
         // ============================================
-        // ЛОГІКА ГРИ (WEB VERSION)
+        // ЛОГІКА ГРИ
         // ============================================
         let players = {};
         let gameActive = false;
         let currentTurn = 1;
         let maxHp = 200;
         let playerCounter = 1;
-        let autoSkipTimer = null;
 
         const CLASSES = {
             'atk': { name: 'Атакуючий', emoji: '⚔️', dmgBonus: 1.2, dmgTaken: 1.0, hpMult: 0.9, effectMult: 1.0 },
@@ -260,12 +264,18 @@
             box.scrollTop = box.scrollHeight;
         }
 
-        // --- ДОДАВАННЯ БОТА ---
-        function addBot() {
+        // --- ДОЄДНАННЯ ГРАВЦЯ ---
+        function joinGame() {
             if (gameActive) { log("⚠️ Гра вже йде!"); return; }
             if (Object.keys(players).length >= 4) { log("⚠️ Вже 4 гравці!"); return; }
 
-            const name = "Гравець " + playerCounter;
+            const input = document.getElementById('playerNameInput');
+            let name = input.value.trim();
+            if (!name) { name = "Гравець " + playerCounter; }
+            
+            // Перевірка на дублікат
+            if (players[name]) { log("⚠️ Такий нік вже є!"); return; }
+
             const index = playerCounter;
             const team = (index % 2 !== 0) ? 1 : 2;
 
@@ -274,6 +284,7 @@
             };
 
             playerCounter++;
+            input.value = '';
             log(`⚜️ ${name} доєднався (Команда ${team})`);
             updateUI();
 
@@ -289,6 +300,8 @@
             document.getElementById('game-state').innerText = "⚔️ БИТВА!";
             document.getElementById('btn-draw').disabled = false;
             document.getElementById('btn-power').disabled = false;
+            document.getElementById('btn-skip').disabled = false;
+            document.getElementById('playerNameInput').disabled = true;
             
             Object.values(players).forEach(p => {
                 p.hp = Math.round(maxHp * getClassData(p.class).hpMult);
@@ -301,19 +314,21 @@
 
         function setClass(cls) {
             if (gameActive) { log("⚠️ Не можна міняти клас під час гри!"); return; }
-            const p = players["Гравець 1"]; // За замовчуванням міняємо першого
-            if (!p) return;
+            // Знаходимо першого, хто ще не має вибраного класу (або просто першого)
+            const names = Object.keys(players);
+            if (names.length === 0) return;
+            
+            const p = players[names[0]]; // Для прикладу міняємо першого
             p.class = cls;
             log(`⚔️ ${p.name} обрав клас: ${getClassData(cls).emoji} ${getClassData(cls).name}`);
             updateUI();
         }
 
         function drawCard() {
-            if (!gameActive) { log("⚠️ Гра ще не почалася!"); return; }
-            const p = players["Гравець 1"]; // Граємо за першого
+            if (!gameActive) return;
+            const p = players[Object.keys(players)[0]]; // Граємо за першого
             if (!p) return;
 
-            // Рандомна карта
             const chance = Math.random() * 100;
             let type = 'damage', val = Math.floor(Math.random()*10)+1;
             let icon = '🗡️';
@@ -321,17 +336,17 @@
             if (chance > 80 && chance <= 90) { type = 'heal'; val = 20; icon = '🧪'; }
             else if (chance > 90) { type = 'shield'; val = 0; icon = '🛡️'; }
 
-            // Анімація карти
-            const slot = document.getElementById('p1-card');
+            const slot = document.getElementById(`p${p.index}-card`);
             slot.classList.add('played');
             slot.querySelector('.card-icon').innerText = icon;
-            slot.querySelector('.card-value').innerText = `-${val}`;
+            slot.querySelector('.card-value').innerText = type === 'shield' ? 'Щит' : `${val > 0 ? '-' : ''}${val}`;
 
             log(`🎴 ${p.name} витягнув ${icon} (${val})`);
             
-            // Логіка шкоди
             if (type === 'damage') {
-                const target = players["Гравець 2"]; // Б'ємо другого
+                // Шукаємо ціль з іншої команди
+                const targetName = Object.keys(players).find(n => players[n].team !== p.team);
+                const target = players[targetName];
                 if (target) {
                     let finalDmg = Math.round(val * getClassData(p.class).dmgBonus * getClassData(target.class).dmgTaken);
                     target.hp -= finalDmg;
@@ -351,11 +366,12 @@
         }
 
         function drawPower() {
-            const p = players["Гравець 1"];
-            if (p.power < 10) { log("⚠️ Потрібно 10 сили!"); return; }
+            const p = players[Object.keys(players)[0]];
+            if (!p || p.power < 10) { log("⚠️ Потрібно 10 сили!"); return; }
             p.power = 0;
             log(`⚡ ${p.name} використав СУПЕР-АТАКУ!`);
-            const target = players["Гравець 2"];
+            const targetName = Object.keys(players).find(n => players[n].team !== p.team);
+            const target = players[targetName];
             if (target) {
                 target.hp -= 35;
                 if (target.hp < 0) target.hp = 0;
@@ -371,34 +387,33 @@
 
         function nextTurn() {
             currentTurn = currentTurn >= 4 ? 1 : currentTurn + 1;
-            if (!players["Гравець " + currentTurn]) currentTurn = 1;
+            if (!players[Object.keys(players)[currentTurn - 1]]) currentTurn = 1;
             updateTurn();
         }
 
         function updateTurn() {
             document.querySelectorAll('.player-circle').forEach(el => el.classList.remove('my-turn'));
-            const activeP = players["Гравець " + currentTurn];
-            if (activeP) {
-                document.getElementById(`p${currentTurn}-circle`).classList.add('my-turn');
-                document.getElementById('turn-indicator').innerText = `Хід: ${activeP.name}`;
+            const p = players[Object.keys(players)[currentTurn - 1]];
+            if (p) {
+                document.getElementById(`p${p.index}-circle`).classList.add('my-turn');
+                document.getElementById('turn-indicator').innerText = `Хід: ${p.name}`;
             }
         }
 
         function updateUI() {
             Object.values(players).forEach(p => {
                 const idx = p.index;
-                // Оновлення імені
                 document.getElementById(`p${idx}-name`).innerText = p.name;
                 document.getElementById(`s-p${idx}-name`).innerText = p.name;
-                // Оновлення класу (колір)
+                
                 const circle = document.getElementById(`p${idx}-circle`);
                 circle.setAttribute('data-class', p.class);
                 document.getElementById(`p${idx}-avatar`).innerText = getClassData(p.class).emoji;
-                // Оновлення HP
+                
                 const hpPercent = (p.hp / p.maxHp) * 100;
                 document.getElementById(`p${idx}-hp-fill`).style.width = `${hpPercent}%`;
                 document.getElementById(`p${idx}-hp-text`).innerText = `${p.hp} / ${p.maxHp}`;
-                // Оновлення сили
+                
                 document.getElementById(`p${idx}-power`).innerText = `⚡${p.power}/10`;
                 if (p.power >= 10) document.getElementById(`p${idx}-circle`).classList.add('power-ready');
             });
