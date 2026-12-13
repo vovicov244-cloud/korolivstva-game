@@ -7,31 +7,25 @@
         @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=MedievalSharp&display=swap');
 
         body { 
-            margin: 0; 
-            padding: 0; 
-            background: #110a05; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            overflow: auto; /* Дозволяє прокрутку, якщо екран замалий */
+            margin: 0; padding: 0; background: #110a05; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; overflow: auto; font-family: 'Cinzel', serif;
+        }
+
+        /* --- ІГРОВЕ ПОЛЕ --- */
+        #game-wrapper {
+            width: 1920px; height: 1080px;
+            transform: scale(0.7); /* Масштаб для браузера */
+            transform-origin: center center;
+            margin-bottom: -150px; /* Щоб не було порожнього місця знизу */
         }
 
         #game-container {
-            font-family: 'Cinzel', serif;
             background: radial-gradient(ellipse at center, rgba(60, 40, 20, 0.95) 0%, rgba(20, 10, 5, 0.98) 100%);
-            color: #f4e4c1;
-            width: 1920px; 
-            height: 1080px;
-            
-            /* ЗБІЛЬШЕНИЙ МАСШТАБ */
-            transform: scale(0.85); 
-            transform-origin: center center;
-            
+            color: #f4e4c1; width: 100%; height: 100%;
             box-sizing: border-box; padding: 30px 40px;
             display: flex; flex-direction: column; justify-content: space-between;
-            position: relative;
-            border: 8px solid #8b6914;
+            position: relative; border: 8px solid #8b6914;
             box-shadow: inset 0 0 100px rgba(139, 105, 20, 0.3), inset 0 0 200px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 200, 100, 0.3);
         }
 
@@ -53,13 +47,22 @@
         .team-label { font-size: 20px; font-weight: 900; padding: 5px 20px; border-radius: 10px; background: rgba(0, 0, 0, 0.6); border: 2px solid #8b6914; color: #ffd700; }
         .team-2 .team-label { color: #ff8888; border-color: #8b1a1a; }
         .team-players { display: flex; gap: 18px; }
-        .player-block { display: flex; flex-direction: column; align-items: center; gap: 22px; position: relative; }
+        .player-block { display: flex; flex-direction: column; align-items: center; gap: 22px; position: relative; transition: all 0.3s; }
 
         .player-circle { width: 160px; height: 160px; border-radius: 50%; background: #0a0500; border: 4px solid #8b6914; display: flex; justify-content: center; align-items: center; position: relative; }
         .circle-name { position: absolute; bottom: -32px; font-size: 15px; background: #0a0500; padding: 4px 14px; border-radius: 8px; border: 2px solid #8b6914; color: #d4af37; white-space: nowrap; }
-        .avatar-initial { font-size: 60px; color: #d4af37; }
+        .avatar-initial { font-size: 60px; color: #d4af37; font-weight: 900; }
 
-        .card-slot { width: 110px; height: 145px; border: 3px solid #8b6914; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(20, 10, 5, 0.9); opacity: 0.3; }
+        /* Класи */
+        .player-circle[data-class="atk"] { border-color: #ff6b35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
+        .player-circle[data-class="def"] { border-color: #4ecdc4; box-shadow: 0 0 20px rgba(78, 205, 196, 0.5); }
+        .player-circle[data-class="mag"] { border-color: #a06cd5; box-shadow: 0 0 20px rgba(160, 108, 213, 0.5); }
+        .player-circle.my-turn { animation: pulse 1.5s infinite; border-color: #ffd700; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .player-circle.power-ready { border-color: #ff00ff; box-shadow: 0 0 40px #ff00ff; }
+
+        .card-slot { width: 110px; height: 145px; border: 3px solid #8b6914; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(20, 10, 5, 0.9); opacity: 0.3; transition: 0.3s; }
+        .card-slot.played { opacity: 1; border-color: #ffd700; box-shadow: 0 0 20px #ffd700; }
         .card-icon { font-size: 44px; color: #ffd700; }
 
         .vs-area { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1; }
@@ -76,133 +79,329 @@
         .card-crest { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 36px; }
         .name { font-size: 24px; text-align: center; color: #d4af37; margin-bottom: 8px; }
         .hp-bar { width: 100%; height: 28px; background: #0a0500; border-radius: 5px; border: 2px solid #8b6914; }
-        .hp-fill { height: 100%; width: 100%; background: linear-gradient(180deg, #d4af37, #8b6914); }
+        .hp-fill { height: 100%; width: 100%; background: linear-gradient(180deg, #d4af37, #8b6914); transition: width 0.3s; }
         .hp-text { font-size: 18px; color: #d4af37; text-align: center; margin-top: 5px; }
         .wl-power-row { display: flex; justify-content: center; gap: 12px; font-size: 13px; margin-bottom: 5px; }
         .wl-text { color: #b8860b; }
         .power-text { color: #66ccff; }
 
-        .log-box { background: rgba(20, 10, 5, 0.95); height: 90px; padding: 12px 25px; border-radius: 10px; border: 3px double #8b6914; margin-top: 15px; font-size: 16px; overflow-y: auto; }
+        .log-box { background: rgba(20, 10, 5, 0.95); height: 90px; padding: 12px 25px; border-radius: 10px; border: 3px double #8b6914; margin-top: 15px; font-size: 16px; overflow-y: auto; color: #f4e4c1; }
+
+        /* --- ПАНЕЛЬ КЕРУВАННЯ --- */
+        .controls-panel {
+            margin-top: 50px; background: #1a1008; padding: 20px 40px; border-radius: 15px;
+            border: 3px solid #8b6914; display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+            justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transform: scale(1.1); margin-bottom: 50px;
+        }
+        .btn {
+            background: linear-gradient(180deg, #d4af37, #8b6914); color: #110a05;
+            border: none; padding: 12px 20px; font-size: 18px; font-weight: 900;
+            border-radius: 8px; cursor: pointer; font-family: 'Cinzel', serif;
+            transition: 0.2s; text-transform: uppercase;
+        }
+        .btn:hover { transform: scale(1.05); background: linear-gradient(180deg, #ffd700, #b8860b); }
+        .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+        .btn.attack { background: linear-gradient(180deg, #ff6b35, #b33000); color: white; }
+        .btn.defend { background: linear-gradient(180deg, #4ecdc4, #1a887f); color: white; }
+        .btn.magic { background: linear-gradient(180deg, #a06cd5, #5c2e8a); color: white; }
     </style>
 </head>
 <body>
 
-    <div id="game-container">
-        <div class="corner-decoration top-left">⚜️</div>
-        <div class="corner-decoration top-right">⚜️</div>
-        <div class="corner-decoration bottom-left">⚜️</div>
-        <div class="corner-decoration bottom-right">⚜️</div>
+    <div id="game-wrapper">
+        <div id="game-container">
+            <div class="corner-decoration top-left">⚜️</div>
+            <div class="corner-decoration top-right">⚜️</div>
+            <div class="corner-decoration bottom-left">⚜️</div>
+            <div class="corner-decoration bottom-right">⚜️</div>
 
-        <div class="header">
-            <div class="header-crown">👑</div>
-            <div class="header-title">КОРОЛІВСТВА</div>
-            <div class="header-subtitle" id="mode-subtitle">⚔️ Битва 2 на 2 ⚔️</div>
-        </div>
+            <div class="header">
+                <div class="header-crown">👑</div>
+                <div class="header-title">КОРОЛІВСТВА</div>
+                <div class="header-subtitle" id="mode-subtitle">⚔️ Битва 2 на 2 ⚔️</div>
+            </div>
 
-        <div class="main-layout">
-            <div class="battlefield">
-                <div class="team-side team-1">
-                    <div class="team-label">🦁 Команда 1</div>
-                    <div class="team-players">
-                        <div class="player-block">
-                            <div class="player-circle" id="p1-circle">
-                                <div class="avatar-initial" id="p1-avatar">?</div>
-                                <div class="circle-name" id="p1-circle-name">Очікування...</div>
+            <div class="main-layout">
+                <div class="battlefield">
+                    <div class="team-side team-1">
+                        <div class="team-label">🦁 Команда 1</div>
+                        <div class="team-players">
+                            <div class="player-block" id="block-p1">
+                                <div class="player-circle" id="p1-circle">
+                                    <div class="avatar-initial" id="p1-avatar">?</div>
+                                    <div class="circle-name" id="p1-name">Гравець 1</div>
+                                </div>
+                                <div class="card-slot" id="p1-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
-                            <div class="card-slot" id="p1-card"><span class="card-icon">?</span></div>
-                        </div>
-                        <div class="player-block">
-                            <div class="player-circle" id="p3-circle">
-                                <div class="avatar-initial" id="p3-avatar">?</div>
-                                <div class="circle-name" id="p3-circle-name">Очікування...</div>
+                            <div class="player-block" id="block-p3">
+                                <div class="player-circle" id="p3-circle">
+                                    <div class="avatar-initial" id="p3-avatar">?</div>
+                                    <div class="circle-name" id="p3-name">Гравець 3</div>
+                                </div>
+                                <div class="card-slot" id="p3-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
-                            <div class="card-slot" id="p3-card"><span class="card-icon">?</span></div>
                         </div>
                     </div>
-                </div>
 
-                <div class="vs-area">
-                    <div id="vs-shield-container">
-                        <div class="vs-shield"><div class="vs-text">VS</div></div>
-                    </div>
-                    <div id="timer">10:00</div>
-                    <div id="game-state">Очікування гравців...</div>
-                    <div id="turn-indicator">Хід: —</div>
-                </div>
-
-                <div class="team-side team-2">
-                    <div class="team-label">🐉 Команда 2</div>
-                    <div class="team-players">
-                        <div class="player-block">
-                            <div class="player-circle" id="p2-circle">
-                                <div class="avatar-initial" id="p2-avatar">?</div>
-                                <div class="circle-name" id="p2-circle-name">Очікування...</div>
-                            </div>
-                            <div class="card-slot" id="p2-card"><span class="card-icon">?</span></div>
+                    <div class="vs-area">
+                        <div id="vs-shield-container">
+                            <div class="vs-shield"><div class="vs-text">VS</div></div>
                         </div>
-                        <div class="player-block">
-                            <div class="player-circle" id="p4-circle">
-                                <div class="avatar-initial" id="p4-avatar">?</div>
-                                <div class="circle-name" id="p4-circle-name">Очікування...</div>
+                        <div id="timer">10:00</div>
+                        <div id="game-state">Очікування гравців...</div>
+                        <div id="turn-indicator">Хід: —</div>
+                    </div>
+
+                    <div class="team-side team-2">
+                        <div class="team-label">🐉 Команда 2</div>
+                        <div class="team-players">
+                            <div class="player-block" id="block-p2">
+                                <div class="player-circle" id="p2-circle">
+                                    <div class="avatar-initial" id="p2-avatar">?</div>
+                                    <div class="circle-name" id="p2-name">Гравець 2</div>
+                                </div>
+                                <div class="card-slot" id="p2-card"><span class="card-icon">?</span><span class="card-value"></span></div>
                             </div>
-                            <div class="card-slot" id="p4-card"><span class="card-icon">?</span></div>
+                            <div class="player-block" id="block-p4">
+                                <div class="player-circle" id="p4-circle">
+                                    <div class="avatar-initial" id="p4-avatar">?</div>
+                                    <div class="circle-name" id="p4-name">Гравець 4</div>
+                                </div>
+                                <div class="card-slot" id="p4-card"><span class="card-icon">?</span><span class="card-value"></span></div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="stats-area">
-            <div class="stats-team">
-                <div class="player-card" id="player1">
-                    <div class="card-crest">🦁</div>
-                    <div class="name" id="p1-name">Гравець 1</div>
-                    <div class="wl-power-row"><span class="wl-text" id="p1-wl">🏆0 · 💀0</span><span class="power-text" id="p1-power">⚡0/10</span></div>
-                    <div class="hp-bar"><div class="hp-fill" id="p1-hp-fill"></div></div>
-                    <div class="hp-text" id="p1-hp-text">200 / 200</div>
+            <div class="stats-area">
+                <div class="stats-team">
+                    <div class="player-card" id="stat-p1">
+                        <div class="card-crest">🦁</div>
+                        <div class="name" id="s-p1-name">Гравець 1</div>
+                        <div class="wl-power-row"><span class="wl-text" id="p1-wl">🏆0 · 💀0</span><span class="power-text" id="p1-power">⚡0/10</span></div>
+                        <div class="hp-bar"><div class="hp-fill" id="p1-hp-fill"></div></div>
+                        <div class="hp-text" id="p1-hp-text">200 / 200</div>
+                    </div>
+                    <div class="player-card" id="stat-p3">
+                        <div class="card-crest">🦁</div>
+                        <div class="name" id="s-p3-name">Гравець 3</div>
+                        <div class="wl-power-row"><span class="wl-text" id="p3-wl">🏆0 · 💀0</span><span class="power-text" id="p3-power">⚡0/10</span></div>
+                        <div class="hp-bar"><div class="hp-fill" id="p3-hp-fill"></div></div>
+                        <div class="hp-text" id="p3-hp-text">200 / 200</div>
+                    </div>
                 </div>
-                <div class="player-card" id="player3">
-                    <div class="card-crest">🦁</div>
-                    <div class="name" id="p3-name">Гравець 3</div>
-                    <div class="wl-power-row"><span class="wl-text" id="p3-wl">🏆0 · 💀0</span><span class="power-text" id="p3-power">⚡0/10</span></div>
-                    <div class="hp-bar"><div class="hp-fill" id="p3-hp-fill"></div></div>
-                    <div class="hp-text" id="p3-hp-text">200 / 200</div>
+                <div class="stats-team">
+                    <div class="player-card" id="stat-p2">
+                        <div class="card-crest">🐉</div>
+                        <div class="name" id="s-p2-name">Гравець 2</div>
+                        <div class="wl-power-row"><span class="wl-text" id="p2-wl">🏆0 · 💀0</span><span class="power-text" id="p2-power">⚡0/10</span></div>
+                        <div class="hp-bar"><div class="hp-fill" id="p2-hp-fill"></div></div>
+                        <div class="hp-text" id="p2-hp-text">200 / 200</div>
+                    </div>
+                    <div class="player-card" id="stat-p4">
+                        <div class="card-crest">🐉</div>
+                        <div class="name" id="s-p4-name">Гравець 4</div>
+                        <div class="wl-power-row"><span class="wl-text" id="p4-wl">🏆0 · 💀0</span><span class="power-text" id="p4-power">⚡0/10</span></div>
+                        <div class="hp-bar"><div class="hp-fill" id="p4-hp-fill"></div></div>
+                        <div class="hp-text" id="p4-hp-text">200 / 200</div>
+                    </div>
                 </div>
             </div>
-            <div class="stats-team">
-                <div class="player-card" id="player2">
-                    <div class="card-crest">🐉</div>
-                    <div class="name" id="p2-name">Гравець 2</div>
-                    <div class="wl-power-row"><span class="wl-text" id="p2-wl">🏆0 · 💀0</span><span class="power-text" id="p2-power">⚡0/10</span></div>
-                    <div class="hp-bar"><div class="hp-fill" id="p2-hp-fill"></div></div>
-                    <div class="hp-text" id="p2-hp-text">200 / 200</div>
-                </div>
-                <div class="player-card" id="player4">
-                    <div class="card-crest">🐉</div>
-                    <div class="name" id="p4-name">Гравець 4</div>
-                    <div class="wl-power-row"><span class="wl-text" id="p4-wl">🏆0 · 💀0</span><span class="power-text" id="p4-power">⚡0/10</span></div>
-                    <div class="hp-bar"><div class="hp-fill" id="p4-hp-fill"></div></div>
-                    <div class="hp-text" id="p4-hp-text">200 / 200</div>
-                </div>
-            </div>
-        </div>
 
-        <div class="log-box" id="log">
-            <div>📜 Хроніки королівства... v1.9</div>
+            <div class="log-box" id="log">
+                <div>📜 Хроніки королівства... v2.0 (Web Version)</div>
+            </div>
         </div>
     </div>
 
-    <script>
-        // Тут для прикладу додано трохи логіки, щоб ви бачили, що скрипт працює
-        console.log("Гра завантажена!");
+    <!-- ПАНЕЛЬ КЕРУВАННЯ -->
+    <div class="controls-panel">
+        <button class="btn" onclick="addBot()">🤖 Додати бота</button>
         
+        <span style="color: #8b6914;">|</span>
+        
+        <button class="btn attack" onclick="setClass('atk')">⚔️ Атк</button>
+        <button class="btn defend" onclick="setClass('def')">🛡️ Зщт</button>
+        <button class="btn magic" onclick="setClass('mag')">🔮 Маг</button>
+        
+        <span style="color: #8b6914;">|</span>
+
+        <button class="btn" onclick="drawCard()" id="btn-draw">🎴 Карта</button>
+        <button class="btn" onclick="drawPower()" id="btn-power" style="background: linear-gradient(180deg, #ff00ff, #990099); color: white;">⚡ Карта+</button>
+        <button class="btn" onclick="skipTurn()" id="btn-skip" style="background: #555;">🧊 Пропуск</button>
+    </div>
+
+    <script>
+        // ============================================
+        // ЛОГІКА ГРИ (WEB VERSION)
+        // ============================================
+        let players = {};
+        let gameActive = false;
+        let currentTurn = 1;
+        let maxHp = 200;
+        let playerCounter = 1;
+        let autoSkipTimer = null;
+
+        const CLASSES = {
+            'atk': { name: 'Атакуючий', emoji: '⚔️', dmgBonus: 1.2, dmgTaken: 1.0, hpMult: 0.9, effectMult: 1.0 },
+            'def': { name: 'Захисник',  emoji: '🛡️', dmgBonus: 1.0, dmgTaken: 0.85, hpMult: 1.25, effectMult: 1.0 },
+            'mag': { name: 'Маг',       emoji: '🔮', dmgBonus: 0.9, dmgTaken: 1.0, hpMult: 1.0, effectMult: 1.5 },
+        };
+
+        function getClassData(key) { return CLASSES[key] || CLASSES['atk']; }
+
         function log(msg) {
             const box = document.getElementById('log');
-            if (!box) return;
             const entry = document.createElement('div');
             entry.innerText = msg;
             box.appendChild(entry);
             box.scrollTop = box.scrollHeight;
+        }
+
+        // --- ДОДАВАННЯ БОТА ---
+        function addBot() {
+            if (gameActive) { log("⚠️ Гра вже йде!"); return; }
+            if (Object.keys(players).length >= 4) { log("⚠️ Вже 4 гравці!"); return; }
+
+            const name = "Гравець " + playerCounter;
+            const index = playerCounter;
+            const team = (index % 2 !== 0) ? 1 : 2;
+
+            players[name] = {
+                name, index, team, hp: maxHp, class: 'atk', power: 0
+            };
+
+            playerCounter++;
+            log(`⚜️ ${name} доєднався (Команда ${team})`);
+            updateUI();
+
+            if (Object.keys(players).length === 4) {
+                setTimeout(startGame, 1000);
+            }
+        }
+
+        function startGame() {
+            gameActive = true;
+            currentTurn = 1;
+            log("👑 БИТВА ПОЧАЛАСЯ!");
+            document.getElementById('game-state').innerText = "⚔️ БИТВА!";
+            document.getElementById('btn-draw').disabled = false;
+            document.getElementById('btn-power').disabled = false;
+            
+            Object.values(players).forEach(p => {
+                p.hp = Math.round(maxHp * getClassData(p.class).hpMult);
+                p.maxHp = p.hp;
+            });
+            
+            updateUI();
+            updateTurn();
+        }
+
+        function setClass(cls) {
+            if (gameActive) { log("⚠️ Не можна міняти клас під час гри!"); return; }
+            const p = players["Гравець 1"]; // За замовчуванням міняємо першого
+            if (!p) return;
+            p.class = cls;
+            log(`⚔️ ${p.name} обрав клас: ${getClassData(cls).emoji} ${getClassData(cls).name}`);
+            updateUI();
+        }
+
+        function drawCard() {
+            if (!gameActive) { log("⚠️ Гра ще не почалася!"); return; }
+            const p = players["Гравець 1"]; // Граємо за першого
+            if (!p) return;
+
+            // Рандомна карта
+            const chance = Math.random() * 100;
+            let type = 'damage', val = Math.floor(Math.random()*10)+1;
+            let icon = '🗡️';
+
+            if (chance > 80 && chance <= 90) { type = 'heal'; val = 20; icon = '🧪'; }
+            else if (chance > 90) { type = 'shield'; val = 0; icon = '🛡️'; }
+
+            // Анімація карти
+            const slot = document.getElementById('p1-card');
+            slot.classList.add('played');
+            slot.querySelector('.card-icon').innerText = icon;
+            slot.querySelector('.card-value').innerText = `-${val}`;
+
+            log(`🎴 ${p.name} витягнув ${icon} (${val})`);
+            
+            // Логіка шкоди
+            if (type === 'damage') {
+                const target = players["Гравець 2"]; // Б'ємо другого
+                if (target) {
+                    let finalDmg = Math.round(val * getClassData(p.class).dmgBonus * getClassData(target.class).dmgTaken);
+                    target.hp -= finalDmg;
+                    if (target.hp < 0) target.hp = 0;
+                    log(`💥 ${p.name} завдав ${finalDmg} шкоди ${target.name}`);
+                    p.power += 1;
+                }
+            }
+
+            updateUI();
+            setTimeout(() => {
+                slot.classList.remove('played');
+                slot.querySelector('.card-icon').innerText = '?';
+                slot.querySelector('.card-value').innerText = '';
+                nextTurn();
+            }, 1500);
+        }
+
+        function drawPower() {
+            const p = players["Гравець 1"];
+            if (p.power < 10) { log("⚠️ Потрібно 10 сили!"); return; }
+            p.power = 0;
+            log(`⚡ ${p.name} використав СУПЕР-АТАКУ!`);
+            const target = players["Гравець 2"];
+            if (target) {
+                target.hp -= 35;
+                if (target.hp < 0) target.hp = 0;
+                log(`💥 35 ШКОДИ ${target.name}!`);
+            }
+            updateUI();
+        }
+
+        function skipTurn() {
+            log(`🧊 Пропуск ходу...`);
+            nextTurn();
+        }
+
+        function nextTurn() {
+            currentTurn = currentTurn >= 4 ? 1 : currentTurn + 1;
+            if (!players["Гравець " + currentTurn]) currentTurn = 1;
+            updateTurn();
+        }
+
+        function updateTurn() {
+            document.querySelectorAll('.player-circle').forEach(el => el.classList.remove('my-turn'));
+            const activeP = players["Гравець " + currentTurn];
+            if (activeP) {
+                document.getElementById(`p${currentTurn}-circle`).classList.add('my-turn');
+                document.getElementById('turn-indicator').innerText = `Хід: ${activeP.name}`;
+            }
+        }
+
+        function updateUI() {
+            Object.values(players).forEach(p => {
+                const idx = p.index;
+                // Оновлення імені
+                document.getElementById(`p${idx}-name`).innerText = p.name;
+                document.getElementById(`s-p${idx}-name`).innerText = p.name;
+                // Оновлення класу (колір)
+                const circle = document.getElementById(`p${idx}-circle`);
+                circle.setAttribute('data-class', p.class);
+                document.getElementById(`p${idx}-avatar`).innerText = getClassData(p.class).emoji;
+                // Оновлення HP
+                const hpPercent = (p.hp / p.maxHp) * 100;
+                document.getElementById(`p${idx}-hp-fill`).style.width = `${hpPercent}%`;
+                document.getElementById(`p${idx}-hp-text`).innerText = `${p.hp} / ${p.maxHp}`;
+                // Оновлення сили
+                document.getElementById(`p${idx}-power`).innerText = `⚡${p.power}/10`;
+                if (p.power >= 10) document.getElementById(`p${idx}-circle`).classList.add('power-ready');
+            });
         }
     </script>
 </body>
