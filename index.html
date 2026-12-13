@@ -9,8 +9,8 @@
 
         body { 
             margin: 0; padding: 0; background: #110a05; 
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            min-height: 100vh; overflow: auto; font-family: 'Cinzel', serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+            min-height: 100vh; overflow-x: hidden; font-family: 'Cinzel', serif;
         }
 
         /* --- АНІМАЦІЇ --- */
@@ -77,10 +77,10 @@
         .main-layout { display: flex; gap: 20px; flex-grow: 1; align-items: stretch; }
         .battlefield { flex: 1; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, rgba(139, 105, 20, 0.15), rgba(0, 0, 0, 0.6)); border-radius: 20px; padding: 40px 30px; border: 4px double #8b6914; position: relative; }
         
-        .team-side { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
+        .team-side { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; width: 40%; }
         .team-label { font-size: 20px; font-weight: 900; padding: 5px 20px; border-radius: 10px; background: rgba(0, 0, 0, 0.6); border: 2px solid #8b6914; color: #ffd700; }
         .team-2 .team-label { color: #ff8888; border-color: #8b1a1a; }
-        .team-players { display: flex; gap: 18px; }
+        .team-players { display: flex; gap: 18px; width: 100%; justify-content: center; }
         
         .player-block { display: flex; flex-direction: column; align-items: center; gap: 22px; position: relative; transition: all 0.3s; }
         .player-circle { width: 160px; height: 160px; border-radius: 50%; background: #0a0500; border: 4px solid #8b6914; display: flex; justify-content: center; align-items: center; position: relative; }
@@ -107,6 +107,8 @@
         .hp-bar { width: 100%; height: 28px; background: #0a0500; border-radius: 5px; border: 2px solid #8b6914; }
         .hp-fill { height: 100%; width: 100%; background: linear-gradient(180deg, #d4af37, #8b6914); transition: width 0.3s; }
         .hp-text { font-size: 18px; color: #d4af37; text-align: center; margin-top: 5px; }
+        .wl-power-row { display: flex; justify-content: center; gap: 12px; font-size: 13px; margin-bottom: 5px; }
+        .wl-text { color: #b8860b; }
 
         .log-box { background: rgba(20, 10, 5, 0.95); height: 90px; padding: 12px 25px; border-radius: 10px; border: 3px double #8b6914; margin-top: 15px; font-size: 16px; overflow-y: auto; color: #f4e4c1; }
 
@@ -144,7 +146,7 @@
             .header-subtitle { font-size: 14px; letter-spacing: 4px; }
 
             .battlefield { flex-direction: column; gap: 15px; padding: 15px 5px; }
-            .team-side { flex-direction: row; width: 100%; justify-content: space-around; align-items: flex-start; }
+            .team-side { width: 100%; flex-direction: row; justify-content: space-around; align-items: flex-start; }
             .team-players { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 10px; }
             
             .player-circle { width: 80px; height: 80px; }
@@ -261,12 +263,18 @@
 
         <div class="controls-panel">
             <div class="row" style="border-bottom: 1px solid #8b6914; padding-bottom: 15px;">
-                <span style="color: #ffd700; font-weight: bold; margin-right: 10px;">Ваш клас:</span>
+                <span style="color: #ffd700; font-weight: bold; margin-right: 10px;">Режим:</span>
+                <button class="btn active-mode" id="mode-btn-2v2" onclick="setMode('2v2')">2 на 2</button>
+                <button class="btn" id="mode-btn-ffa" onclick="setMode('ffa')">Всі проти всіх</button>
+                <button class="btn" id="mode-btn-1v1" onclick="setMode('1v1')">Дуель 1 на 1</button>
+            </div>
+            <div class="row">
+                <button class="btn" onclick="joinGame()" id="btn-join">⚜️ Доєднатися до гри</button>
                 <button class="btn attack" onclick="setClass('atk')">⚔️ Атк</button>
                 <button class="btn defend" onclick="setClass('def')">🛡️ Зщт</button>
                 <button class="btn magic" onclick="setClass('mag')">🔮 Маг</button>
             </div>
-            <div class="row">
+            <div class="row" style="border-top: 1px solid #8b6914; padding-top: 15px;">
                 <button class="btn" onclick="drawCard()" id="btn-draw" disabled>🎴 Карта</button>
                 <button class="btn" onclick="skipTurn()" id="btn-skip" style="background: #555;" disabled>🧊 Пропуск</button>
             </div>
@@ -304,7 +312,8 @@
 
         let players = {};
         let currentTurn = null;
-        let currentMaxHp = 200; // Зберігаємо поточний максимум HP
+        let currentMode = '2v2';
+        let currentMaxHp = 200;
 
         // --- АДМІН ПАНЕЛЬ ---
         document.addEventListener('keydown', (e) => {
@@ -317,33 +326,29 @@
             const newHp = parseInt(document.getElementById('admin-hp').value);
             const newMode = document.getElementById('admin-mode').value;
 
-            // Оновлюємо налаштування в базі
             window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/settings'), {
                 maxHp: newHp,
                 mode: newMode
             });
 
-            // Якщо змінився HP, оновлюємо всім гравцям
             if (newHp !== currentMaxHp) {
                 const updates = {};
                 Object.keys(players).forEach(id => {
                     updates[`players/${id}/maxHp`] = newHp;
-                    updates[`players/${id}/hp`] = newHp; // Лікуємо до максимуму
+                    updates[`players/${id}/hp`] = newHp;
                 });
                 window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), updates);
             }
 
-            addLog(`[Адмін] Змінено налаштування: HP=${newHp}, Режим=${newMode}`);
+            addLog(`[Адмін] Змінено: HP=${newHp}, Режим=${newMode}`);
             document.getElementById('admin-panel').style.display = 'none';
         }
 
         function resetGame() {
-            if (confirm("Ви впевнені, що хочете скинути гру? Всі гравці будуть видалені.")) {
+            if (confirm("Скинути гру?")) {
                 window.Firebase.set(window.Firebase.ref(window.Firebase.db, 'gameState'), {
-                    players: {},
-                    currentTurn: null,
-                    settings: { maxHp: 200, mode: '2v2' },
-                    log: [{ text: "Гра була скинута адміністратором.", time: Date.now() }]
+                    players: {}, currentTurn: null, settings: { maxHp: 200, mode: '2v2' },
+                    log: [{ text: "Гра скинута адміністратором.", time: Date.now() }]
                 });
                 location.reload();
             }
@@ -427,12 +432,16 @@
                 const oldPlayers = players;
                 players = data.players || {};
                 
-                // Оновлюємо налаштування з бази
                 if (data.settings) {
                     currentMaxHp = data.settings.maxHp || 200;
-                    document.getElementById('mode-subtitle').innerText = data.settings.mode === 'ffa' ? '⚔️ Всі проти всіх ⚔️' : '⚔️ Битва 2 на 2 ⚔️';
+                    currentMode = data.settings.mode || '2v2';
                     document.getElementById('admin-hp').value = currentMaxHp;
-                    document.getElementById('admin-mode').value = data.settings.mode || '2v2';
+                    document.getElementById('admin-mode').value = currentMode;
+                    
+                    // Оновлюємо текст режиму
+                    if (currentMode === 'ffa') document.getElementById('mode-subtitle').innerText = '⚔️ Всі проти всіх ⚔️';
+                    else if (currentMode === '1v1') document.getElementById('mode-subtitle').innerText = '⚔️ Дуель 1 на 1 ⚔️';
+                    else document.getElementById('mode-subtitle').innerText = '⚔️ Битва 2 на 2 ⚔️';
                 }
 
                 if (currentTurn !== data.currentTurn && data.currentTurn === myId) {
@@ -455,6 +464,15 @@
                 renderLog(data.log || []);
             });
         };
+
+        function setMode(mode) {
+            // Тільки якщо це адмін (перевіряємо, чи є він у списку)
+            // Для простоти дозволимо всім, хто має доступ до консолі, або просто через адмін-панель
+            if (confirm("Змінити режим на " + mode + "?")) {
+                window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/settings'), { mode: mode });
+                addLog(`[Система] Режим змінено на ${mode.toUpperCase()}`);
+            }
+        }
 
         function loginUser() {
             const nameInput = document.getElementById('auth-name-input').value.trim();
@@ -480,6 +498,12 @@
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('game-main').style.display = 'flex';
             document.getElementById('player-info').innerText = `Ви: ${myAvatar} ${myName}`;
+        }
+
+        function joinGame() {
+            // Ця кнопка просто дублює логіку входу, якщо гравець вже авторизувався
+            if (!myName) return;
+            addLog(`⚜️ ${myName} натиснув "Доєднатися"`);
         }
 
         function setClass(cls) {
