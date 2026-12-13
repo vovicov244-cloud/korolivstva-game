@@ -53,16 +53,16 @@
             padding: 15px; font-size: 18px; font-weight: 900; border-radius: 10px;
             cursor: pointer; font-family: 'Cinzel', serif; transition: 0.3s;
             display: flex; align-items: center; justify-content: center; gap: 10px;
-            border: 2px solid transparent;
+            border: 2px solid transparent; text-decoration: none; color: white;
         }
 
         .auth-btn.twitch {
-            background: #6441a5; color: white; border-color: #8a5fd4;
+            background: #6441a5; border-color: #8a5fd4;
         }
         .auth-btn.twitch:hover { background: #7b52c7; box-shadow: 0 0 20px #6441a5; }
 
         .auth-btn.google {
-            background: #db4437; color: white; border-color: #ff6b5e;
+            background: #db4437; border-color: #ff6b5e;
         }
         .auth-btn.google:hover { background: #ff5b4d; box-shadow: 0 0 20px #db4437; }
 
@@ -88,13 +88,15 @@
         }
         .auth-btn.play:hover { transform: scale(1.05); box-shadow: 0 0 30px #ffd700; }
 
+        .auth-note {
+            font-size: 12px; color: #888; margin-top: 15px; font-family: 'MedievalSharp', cursive;
+        }
+
         /* ============================================
            ІГРОВЕ ПОЛЕ
            ============================================ */
         #game-main {
-            display: none; /* Спочатку приховано */
-            flex-direction: column; align-items: center;
-            width: 100%;
+            display: none; flex-direction: column; align-items: center; width: 100%;
         }
 
         #game-wrapper {
@@ -277,14 +279,20 @@
             <div class="auth-subtitle">Обери свій шлях до трону</div>
             
             <div class="auth-buttons">
-                <button class="auth-btn twitch" onclick="login('twitch')">🟣 Увійти через Twitch</button>
-                <button class="auth-btn google" onclick="login('google')">🔴 Увійти через Google</button>
+                <!-- Кнопка Twitch (реальне перенаправлення) -->
+                <a id="twitch-login-btn" class="auth-btn twitch" href="#">🟣 Увійти через Twitch</a>
+                <!-- Кнопка Google (реальне перенаправлення) -->
+                <a id="google-login-btn" class="auth-btn google" href="#">🔴 Увійти через Google</a>
             </div>
 
             <div class="divider">АБО</div>
 
             <input type="text" id="auth-name-input" class="auth-input" placeholder="Введіть ваше ім'я..." maxlength="15">
-            <button class="auth-btn play" onclick="login('guest')">⚔️ Грати</button>
+            <button class="auth-btn play" onclick="loginAsGuest()">⚔️ Грати</button>
+            
+            <div class="auth-note">
+                * Після входу через Twitch/Google ви повернетесь сюди і зможете обрати нік.
+            </div>
         </div>
     </div>
 
@@ -394,7 +402,7 @@
                 </div>
 
                 <div class="log-box" id="log">
-                    <div>📜 Хроніки королівства... v3.0 (Auth Screen)</div>
+                    <div>📜 Хроніки королівства... v3.1 (Real Auth Redirect)</div>
                 </div>
             </div>
         </div>
@@ -425,7 +433,20 @@
 
     <script>
         // ============================================
-        // ЛОГІКА АВТОРИЗАЦІЇ ТА ГРИ
+        // НАЛАШТУВАННЯ ДЛЯ АВТОРИЗАЦІЇ
+        // ============================================
+        // ВАЖЛИВО: Вам потрібно замінити ці значення на свої!
+        // Інструкція:
+        // 1. Twitch: https://dev.twitch.tv/console/apps (OAuth Redirect URL: ваш сайт)
+        // 2. Google: https://console.cloud.google.com/apis/credentials
+        const TWITCH_CLIENT_ID = "ВАШ_TWITCH_CLIENT_ID"; 
+        const GOOGLE_CLIENT_ID = "ВАШ_GOOGLE_CLIENT_ID";
+        
+        // URL, куди повертатиметься користувач (ваш сайт)
+        const REDIRECT_URI = window.location.origin + window.location.pathname;
+
+        // ============================================
+        // ЛОГІКА ГРИ
         // ============================================
         let players = {};
         let gameActive = false;
@@ -448,22 +469,39 @@
 
         function getClassData(key) { return CLASSES[key] || CLASSES['atk']; }
 
-        // --- АВТОРИЗАЦІЯ ---
-        function login(method) {
-            let name = "";
-            
-            if (method === 'guest') {
-                name = document.getElementById('auth-name-input').value.trim();
-                if (!name) { alert("Будь ласка, введіть ім'я!"); return; }
-            } else {
-                // Імітація входу через Twitch/Google
-                name = method === 'twitch' ? "Twitch_Гравець" : "Google_Гравець";
-                // Тут в майбутньому буде реальна авторизація
+        // --- ІНІЦІАЛІЗАЦІЯ КНОПОК ВХОДУ ---
+        // Перевіряємо, чи ми повернулися з Twitch/Google
+        window.onload = function() {
+            // Якщо в URL є токен (після повернення), ми можемо просто показати гру
+            // або попросити нік. Оскільки ми не можемо отримати нік автоматично,
+            // ми просто покажемо поле для вводу.
+            const hash = window.location.hash;
+            if (hash.includes("access_token") || hash.includes("id_token")) {
+                // Користувач повернувся з авторизації
+                // Очищаємо URL від токена (для безпеки)
+                history.replaceState(null, null, ' ');
+                // Показуємо повідомлення, що вхід успішний, але треба ввести нік
+                setTimeout(() => {
+                    alert("Вхід через соцмережу успішний! Будь ласка, введіть бажаний нікнейм у полі нижче.");
+                }, 500);
             }
 
+            // Налаштовуємо посилання для Twitch
+            const twitchBtn = document.getElementById('twitch-login-btn');
+            twitchBtn.href = `https://id.twitch.tv/oauth2/authorize?client_id=${TWITCH_CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=user:read:email`;
+
+            // Налаштовуємо посилання для Google (спрощена версія через редірект)
+            // Для повноцінної роботи Google краще використовувати GIS SDK, але для редіректу так:
+            const googleBtn = document.getElementById('google-login-btn');
+            googleBtn.href = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${GOOGLE_CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=email profile`;
+        };
+
+        function loginAsGuest() {
+            let name = document.getElementById('auth-name-input').value.trim();
+            if (!name) { alert("Будь ласка, введіть ім'я!"); return; }
+            
             myName = name;
             
-            // Ховаємо екран входу, показуємо гру
             document.getElementById('auth-screen').style.opacity = '0';
             setTimeout(() => {
                 document.getElementById('auth-screen').style.display = 'none';
