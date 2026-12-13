@@ -22,14 +22,10 @@
         }
 
         .auth-box {
-            background: rgba(0, 0, 0, 0.6);
-            border: 4px double #8b6914;
-            border-radius: 20px;
-            padding: 40px 60px;
-            text-align: center;
+            background: rgba(0, 0, 0, 0.6); border: 4px double #8b6914;
+            border-radius: 20px; padding: 40px 60px; text-align: center;
             box-shadow: 0 0 80px rgba(255, 215, 0, 0.2), inset 0 0 40px rgba(0,0,0,0.8);
-            max-width: 500px;
-            width: 90%;
+            max-width: 500px; width: 90%;
         }
 
         .auth-title {
@@ -39,125 +35,49 @@
             letter-spacing: 10px;
         }
 
-        .auth-subtitle {
-            color: #d4af37; font-family: 'MedievalSharp', cursive; font-size: 18px; margin-bottom: 30px;
-        }
-
-        .auth-buttons {
-            display: flex; flex-direction: column; gap: 15px; margin-bottom: 25px;
-        }
-
-        .auth-btn {
-            padding: 15px; font-size: 18px; font-weight: 900; border-radius: 10px;
-            cursor: pointer; font-family: 'Cinzel', serif; transition: 0.3s;
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            border: 2px solid transparent; text-decoration: none; color: white;
-        }
-
-        .auth-btn.twitch {
-            background: #6441a5; border-color: #8a5fd4;
-        }
-        .auth-btn.twitch:hover { background: #7b52c7; box-shadow: 0 0 20px #6441a5; }
-
-        .divider {
-            color: #8b6914; font-size: 14px; margin: 10px 0; position: relative;
-        }
-        .divider::before, .divider::after {
-            content: ""; position: absolute; top: 50%; width: 40%; height: 1px; background: #8b6914;
-        }
-        .divider::before { left: 0; }
-        .divider::after { right: 0; }
+        .auth-subtitle { color: #d4af37; font-family: 'MedievalSharp', cursive; font-size: 18px; margin-bottom: 30px; }
 
         .auth-input {
             width: 100%; padding: 15px; font-size: 16px; border-radius: 10px;
             border: 2px solid #8b6914; background: #0a0500; color: #ffd700;
-            font-family: 'Cinzel', serif; box-sizing: border-box; margin-bottom: 15px;
-            text-align: center;
+            font-family: 'Cinzel', serif; box-sizing: border-box; margin-bottom: 15px; text-align: center;
         }
         .auth-input:focus { outline: none; border-color: #ffd700; box-shadow: 0 0 15px rgba(255, 215, 0, 0.3); }
 
         .auth-btn.play {
-            background: linear-gradient(180deg, #ffd700, #b8860b); color: #110a05;
+            width: 100%; padding: 15px; font-size: 18px; font-weight: 900; border-radius: 10px;
+            cursor: pointer; font-family: 'Cinzel', serif; transition: 0.3s;
+            border: 2px solid transparent; background: linear-gradient(180deg, #ffd700, #b8860b); color: #110a05;
         }
         .auth-btn.play:hover { transform: scale(1.05); box-shadow: 0 0 30px #ffd700; }
 
-        /* --- ІГРОВЕ ПОЛЕ (стилі залишаються ті ж) --- */
+        /* --- ІГРОВЕ ПОЛЕ --- */
         #game-main { display: none; flex-direction: column; align-items: center; width: 100%; }
         #game-wrapper { width: 1920px; height: 1080px; transform: scale(0.65); transform-origin: center center; margin-bottom: -180px; transition: all 0.3s ease; }
         #game-container { background: radial-gradient(ellipse at center, rgba(60, 40, 20, 0.95) 0%, rgba(20, 10, 5, 0.98) 100%); color: #f4e4c1; width: 100%; height: 100%; box-sizing: border-box; padding: 30px 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 8px solid #8b6914; box-shadow: inset 0 0 100px rgba(139, 105, 20, 0.3), inset 0 0 200px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 200, 100, 0.3); }
-        .corner-decoration { position: absolute; font-size: 60px; color: #d4af37; text-shadow: 0 0 20px #d4af37; z-index: 10; }
-        .corner-decoration.top-left { top: 10px; left: 20px; }
-        .corner-decoration.top-right { top: 10px; right: 20px; transform: scaleX(-1); }
-        .corner-decoration.bottom-left { bottom: 10px; left: 20px; transform: scaleY(-1); }
-        .corner-decoration.bottom-right { bottom: 10px; right: 20px; transform: scale(-1); }
         .header { text-align: center; margin-bottom: 10px; }
         .header-crown { font-size: 55px; filter: drop-shadow(0 0 30px #ffd700); }
         .header-title { font-size: 65px; font-weight: 900; background: linear-gradient(180deg, #ffd700 0%, #b8860b 50%, #8b6914 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 15px; margin: -10px 0 0 0; }
         .header-subtitle { font-family: 'MedievalSharp', cursive; font-size: 22px; color: #b8860b; letter-spacing: 8px; }
         .main-layout { display: flex; gap: 20px; flex-grow: 1; align-items: stretch; }
         .battlefield { flex: 1; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, rgba(139, 105, 20, 0.15), rgba(0, 0, 0, 0.6)); border-radius: 20px; padding: 40px 30px; border: 4px double #8b6914; position: relative; }
-        .team-side { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; }
-        .team-label { font-size: 20px; font-weight: 900; padding: 5px 20px; border-radius: 10px; background: rgba(0, 0, 0, 0.6); border: 2px solid #8b6914; color: #ffd700; }
-        .team-2 .team-label { color: #ff8888; border-color: #8b1a1a; }
-        .team-players { display: flex; gap: 18px; }
-        .player-block { display: flex; flex-direction: column; align-items: center; gap: 22px; position: relative; }
-        .player-block.hidden { display: none; }
-        .player-circle { width: 160px; height: 160px; border-radius: 50%; background: #0a0500; border: 4px solid #8b6914; display: flex; justify-content: center; align-items: center; position: relative; transition: all 0.3s; }
-        .circle-name { position: absolute; bottom: -32px; font-size: 15px; background: #0a0500; padding: 4px 14px; border-radius: 8px; border: 2px solid #8b6914; color: #d4af37; white-space: nowrap; }
-        .avatar-initial { font-size: 60px; color: #d4af37; font-weight: 900; }
-        .player-circle[data-class="atk"] { border-color: #ff6b35; box-shadow: 0 0 20px rgba(255, 107, 53, 0.5); }
-        .player-circle[data-class="def"] { border-color: #4ecdc4; box-shadow: 0 0 20px rgba(78, 205, 196, 0.5); }
-        .player-circle[data-class="mag"] { border-color: #a06cd5; box-shadow: 0 0 20px rgba(160, 108, 213, 0.5); }
-        .player-circle.my-turn { animation: pulse 1.5s infinite; border-color: #ffd700; box-shadow: 0 0 40px #ffd700; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-        .card-slot { width: 110px; height: 145px; border: 3px solid #8b6914; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(20, 10, 5, 0.9); opacity: 0.3; transition: 0.3s; }
-        .card-slot.played { opacity: 1; border-color: #ffd700; box-shadow: 0 0 20px #ffd700; }
-        .card-icon { font-size: 44px; color: #ffd700; }
-        .card-value { font-size: 18px; color: #ffd700; font-weight: bold; }
         .vs-area { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1; }
         .vs-shield { width: 140px; height: 155px; background: linear-gradient(135deg, #8b6914, #d4af37, #8b6914); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: flex; justify-content: center; align-items: center; margin-bottom: 20px; }
         .vs-text { font-size: 55px; font-weight: 900; color: #2a1a0a; font-style: italic; }
-        #timer { font-size: 55px; font-weight: 900; color: #ffd700; background: #0a0500; padding: 10px 30px; border-radius: 15px; border: 4px double #d4af37; }
-        #turn-timer { font-size: 20px; color: #ff6b35; margin-top: 5px; font-weight: bold; }
-        #game-state { font-size: 18px; color: #d4af37; margin-top: 15px; text-align: center; }
         #turn-indicator { font-size: 22px; font-weight: 900; margin-top: 15px; padding: 10px 28px; border-radius: 10px; background: #0a0500; border: 3px double #ffd700; color: #ffd700; }
-        .stats-area { display: flex; justify-content: space-between; gap: 30px; margin-top: 10px; }
-        .stats-team { display: flex; flex: 1; gap: 15px; }
-        .player-card { flex: 1; background: rgba(20, 10, 5, 0.95); padding: 15px 30px; border-radius: 15px; border: 3px double #8b6914; position: relative; }
-        .player-card.hidden { display: none; }
-        .card-crest { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 36px; }
-        .name { font-size: 24px; text-align: center; color: #d4af37; margin-bottom: 8px; }
-        .hp-bar { width: 100%; height: 28px; background: #0a0500; border-radius: 5px; border: 2px solid #8b6914; }
-        .hp-fill { height: 100%; width: 100%; background: linear-gradient(180deg, #d4af37, #8b6914); transition: width 0.3s; }
-        .hp-text { font-size: 18px; color: #d4af37; text-align: center; margin-top: 5px; }
-        .wl-power-row { display: flex; justify-content: center; gap: 12px; font-size: 13px; margin-bottom: 5px; }
-        .wl-text { color: #b8860b; }
-        .power-text { color: #66ccff; }
         .log-box { background: rgba(20, 10, 5, 0.95); height: 90px; padding: 12px 25px; border-radius: 10px; border: 3px double #8b6914; margin-top: 15px; font-size: 16px; overflow-y: auto; color: #f4e4c1; }
-        .controls-panel { background: #1a1008; padding: 20px 40px; border-radius: 15px; border: 3px solid #8b6914; display: flex; flex-direction: column; gap: 15px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: scale(1.1); margin-bottom: 50px; width: 800px; transition: all 0.3s ease; }
+        .controls-panel { background: #1a1008; padding: 20px 40px; border-radius: 15px; border: 3px solid #8b6914; display: flex; flex-direction: column; gap: 15px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: scale(1.1); margin-bottom: 50px; width: 800px; }
         .row { display: flex; gap: 15px; align-items: center; justify-content: center; width: 100%; flex-wrap: wrap; }
         .btn { background: linear-gradient(180deg, #d4af37, #8b6914); color: #110a05; border: none; padding: 10px 20px; font-size: 16px; font-weight: 900; border-radius: 8px; cursor: pointer; font-family: 'Cinzel', serif; transition: 0.2s; text-transform: uppercase; }
         .btn:hover:not(:disabled) { transform: scale(1.05); background: linear-gradient(180deg, #ffd700, #b8860b); }
         .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
-        .btn.active-mode { border: 2px solid #fff; box-shadow: 0 0 15px #fff; }
-        .btn.attack { background: linear-gradient(180deg, #ff6b35, #b33000); color: white; }
-        .btn.defend { background: linear-gradient(180deg, #4ecdc4, #1a887f); color: white; }
-        .btn.magic { background: linear-gradient(180deg, #a06cd5, #5c2e8a); color: white; }
         
         @media (max-width: 900px) {
             #game-wrapper { transform: scale(1); width: 100vw; height: auto; margin-bottom: 0; }
-            #game-container { width: 100%; height: auto; border-width: 4px; padding: 10px; }
-            .corner-decoration { font-size: 25px; } .header-title { font-size: 32px; letter-spacing: 5px; } .header-subtitle { font-size: 14px; letter-spacing: 4px; } .header-crown { font-size: 30px; }
-            .battlefield { flex-direction: column; padding: 15px 5px; gap: 15px; }
-            .team-side { flex-direction: row; width: 100%; justify-content: space-around; align-items: flex-start; }
-            .team-players { flex-wrap: wrap; justify-content: center; gap: 10px; }
-            .player-circle { width: 80px; height: 80px; } .avatar-initial { font-size: 30px; } .circle-name { font-size: 10px; bottom: -20px; padding: 2px 5px; }
-            .card-slot { width: 50px; height: 70px; margin-top: 5px; } .card-icon { font-size: 20px; } .card-value { font-size: 12px; }
-            .vs-area { width: 100%; padding: 10px 0; } .vs-shield { width: 60px; height: 70px; margin-bottom: 10px; } .vs-text { font-size: 24px; }
-            #timer { font-size: 28px; padding: 5px 15px; } #turn-timer { font-size: 16px; } #game-state { font-size: 12px; margin-top: 5px; } #turn-indicator { font-size: 14px; min-width: 120px; padding: 5px; }
-            .stats-area { flex-direction: column; gap: 10px; } .stats-team { justify-content: space-between; } .player-card { padding: 8px 10px; } .name { font-size: 14px; margin-bottom: 2px; } .hp-bar { height: 14px; } .hp-text { font-size: 11px; margin-top: 2px; } .card-crest { font-size: 18px; top: -8px; } .wl-power-row { font-size: 9px; }
-            .log-box { height: 60px; font-size: 12px; padding: 5px 10px; margin-top: 10px; }
-            .controls-panel { transform: scale(1); width: 95%; padding: 15px; margin-top: 20px; margin-bottom: 20px; } .row { flex-direction: column; gap: 8px; } .btn { width: 100%; padding: 12px; font-size: 14px; }
+            #game-container { width: 100%; height: auto; padding: 10px; }
+            .battlefield { flex-direction: column; gap: 15px; }
+            .controls-panel { transform: scale(1); width: 95%; padding: 15px; }
+            .row { flex-direction: column; }
         }
     </style>
 </head>
@@ -167,16 +87,10 @@
     <div id="auth-screen">
         <div class="auth-box">
             <div class="auth-title">КОРОЛІВСТВА</div>
-            <div class="auth-subtitle">Обери свій шлях до трону</div>
+            <div class="auth-subtitle">Введіть ім'я, щоб приєднатися до гри</div>
             
-            <div class="auth-buttons">
-                <a id="twitch-login-btn" class="auth-btn twitch" href="#">🟣 Увійти через Twitch</a>
-            </div>
-
-            <div class="divider">АБО</div>
-
-            <input type="text" id="auth-name-input" class="auth-input" placeholder="Введіть ваше ім'я..." maxlength="15">
-            <button class="auth-btn play" onclick="loginAsGuest()">⚔️ Грати</button>
+            <input type="text" id="auth-name-input" class="auth-input" placeholder="Ваше ім'я..." maxlength="15">
+            <button class="auth-btn play" onclick="loginUser()">⚔️ Увійти в гру</button>
         </div>
     </div>
 
@@ -184,483 +98,280 @@
     <div id="game-main">
         <div id="game-wrapper">
             <div id="game-container">
-                <div class="corner-decoration top-left">⚜️</div>
-                <div class="corner-decoration top-right">⚜️</div>
-                <div class="corner-decoration bottom-left">⚜️</div>
-                <div class="corner-decoration bottom-right">⚜️</div>
-
                 <div class="header">
                     <div class="header-crown">👑</div>
                     <div class="header-title">КОРОЛІВСТВА</div>
-                    <div class="header-subtitle" id="mode-subtitle">⚔️ Битва 2 на 2 ⚔️</div>
-                    <div id="player-info" style="color: #ffd700; font-size: 18px; margin-top: 5px;">Гравець: —</div>
+                    <div class="header-subtitle">⚔️ Онлайн Битва ⚔️</div>
+                    <div id="player-info" style="color: #ffd700; font-size: 18px; margin-top: 5px;"></div>
                 </div>
 
                 <div class="main-layout">
                     <div class="battlefield">
-                        <div class="team-side team-1" id="team-1-container">
-                            <div class="team-label">🦁 Команда 1</div>
-                            <div class="team-players">
-                                <div class="player-block" id="block-p1">
-                                    <div class="player-circle" id="p1-circle">
-                                        <div class="avatar-initial" id="p1-avatar">?</div>
-                                        <div class="circle-name" id="p1-name">Очікування...</div>
-                                    </div>
-                                    <div class="card-slot" id="p1-card"><span class="card-icon">?</span><span class="card-value"></span></div>
-                                </div>
-                                <div class="player-block" id="block-p3">
-                                    <div class="player-circle" id="p3-circle">
-                                        <div class="avatar-initial" id="p3-avatar">?</div>
-                                        <div class="circle-name" id="p3-name">Очікування...</div>
-                                    </div>
-                                    <div class="card-slot" id="p3-card"><span class="card-icon">?</span><span class="card-value"></span></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="vs-area">
-                            <div id="vs-shield-container">
-                                <div class="vs-shield"><div class="vs-text">VS</div></div>
-                            </div>
-                            <div id="timer">10:00</div>
-                            <div id="turn-timer">⏳ 0с</div>
-                            <div id="game-state">Очікування гравців...</div>
-                            <div id="turn-indicator">Хід: —</div>
-                        </div>
-
-                        <div class="team-side team-2" id="team-2-container">
-                            <div class="team-label">🐉 Команда 2</div>
-                            <div class="team-players">
-                                <div class="player-block" id="block-p2">
-                                    <div class="player-circle" id="p2-circle">
-                                        <div class="avatar-initial" id="p2-avatar">?</div>
-                                        <div class="circle-name" id="p2-name">Очікування...</div>
-                                    </div>
-                                    <div class="card-slot" id="p2-card"><span class="card-icon">?</span><span class="card-value"></span></div>
-                                </div>
-                                <div class="player-block" id="block-p4">
-                                    <div class="player-circle" id="p4-circle">
-                                        <div class="avatar-initial" id="p4-avatar">?</div>
-                                        <div class="circle-name" id="p4-name">Очікування...</div>
-                                    </div>
-                                    <div class="card-slot" id="p4-card"><span class="card-icon">?</span><span class="card-value"></span></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stats-area">
-                    <div class="stats-team" id="stats-team-1">
-                        <div class="player-card" id="stat-p1">
-                            <div class="card-crest">🦁</div>
-                            <div class="name" id="s-p1-name">Гравець 1</div>
-                            <div class="wl-power-row"><span class="wl-text" id="p1-wl">🏆0 · 💀0</span><span class="power-text" id="p1-power">⚡0/10</span></div>
-                            <div class="hp-bar"><div class="hp-fill" id="p1-hp-fill"></div></div>
-                            <div class="hp-text" id="p1-hp-text">200 / 200</div>
-                        </div>
-                        <div class="player-card" id="stat-p3">
-                            <div class="card-crest">🦁</div>
-                            <div class="name" id="s-p3-name">Гравець 3</div>
-                            <div class="wl-power-row"><span class="wl-text" id="p3-wl">🏆0 · 💀0</span><span class="power-text" id="p3-power">⚡0/10</span></div>
-                            <div class="hp-bar"><div class="hp-fill" id="p3-hp-fill"></div></div>
-                            <div class="hp-text" id="p3-hp-text">200 / 200</div>
-                        </div>
-                    </div>
-                    <div class="stats-team" id="stats-team-2">
-                        <div class="player-card" id="stat-p2">
-                            <div class="card-crest">🐉</div>
-                            <div class="name" id="s-p2-name">Гравець 2</div>
-                            <div class="wl-power-row"><span class="wl-text" id="p2-wl">🏆0 · 💀0</span><span class="power-text" id="p2-power">⚡0/10</span></div>
-                            <div class="hp-bar"><div class="hp-fill" id="p2-hp-fill"></div></div>
-                            <div class="hp-text" id="p2-hp-text">200 / 200</div>
-                        </div>
-                        <div class="player-card" id="stat-p4">
-                            <div class="card-crest">🐉</div>
-                            <div class="name" id="s-p4-name">Гравець 4</div>
-                            <div class="wl-power-row"><span class="wl-text" id="p4-wl">🏆0 · 💀0</span><span class="power-text" id="p4-power">⚡0/10</span></div>
-                            <div class="hp-bar"><div class="hp-fill" id="p4-hp-fill"></div></div>
-                            <div class="hp-text" id="p4-hp-text">200 / 200</div>
+                        <!-- Гравці будуть додані сюди динамічно -->
+                        <div id="players-container" style="display: flex; width: 100%; justify-content: space-around; align-items: flex-start; flex-wrap: wrap; gap: 20px;">
+                            <!-- Сюди JS вставить картки гравців -->
                         </div>
                     </div>
                 </div>
 
                 <div class="log-box" id="log">
-                    <div>📜 Хроніки королівства... v3.2 (Twitch Auth)</div>
+                    <div>📜 Підключення до сервера...</div>
                 </div>
             </div>
         </div>
 
         <div class="controls-panel">
-            <div class="row" style="border-bottom: 1px solid #8b6914; padding-bottom: 15px;">
-                <span style="color: #ffd700; font-weight: bold; margin-right: 10px;">Режим:</span>
-                <button class="btn active-mode" id="mode-btn-2v2" onclick="setMode('2v2')">2 на 2</button>
-                <button class="btn" id="mode-btn-ffa" onclick="setMode('ffa')">Всі проти всіх</button>
-                <button class="btn" id="mode-btn-1v1" onclick="setMode('1v1')">Дуель 1 на 1</button>
-            </div>
-
             <div class="row">
-                <button class="btn" onclick="joinGame()">⚜️ Доєднатися до гри</button>
-                <button class="btn attack" onclick="setClass('atk')">⚔️ Атк</button>
-                <button class="btn defend" onclick="setClass('def')">🛡️ Зщт</button>
-                <button class="btn magic" onclick="setClass('mag')">🔮 Маг</button>
-            </div>
-
-            <div class="row" style="border-top: 1px solid #8b6914; padding-top: 15px;">
-                <button class="btn" onclick="drawCard()" id="btn-draw" disabled>🎴 Карта</button>
-                <button class="btn" onclick="drawPower()" id="btn-power" style="background: linear-gradient(180deg, #ff00ff, #990099); color: white;" disabled>⚡ Карта+</button>
-                <button class="btn" onclick="skipTurn()" id="btn-skip" style="background: #555;" disabled>🧊 Пропуск</button>
+                <button class="btn" onclick="drawCard()" id="btn-draw">🎴 Карта</button>
+                <button class="btn" onclick="skipTurn()" id="btn-skip" style="background: #555;">🧊 Пропуск</button>
             </div>
         </div>
     </div>
 
+    <!-- ПІДКЛЮЧЕННЯ FIREBASE -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, remove, update, onDisconnect, push, child } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // ВАШ КОНФІГ
+        const firebaseConfig = {
+            apiKey: "AIzaSyDB2J9ywmfb_6YI9vxBsJ9dkSnAhxvmB64",
+            authDomain: "korolivstva-game.firebaseapp.com",
+            databaseURL: "https://korolivstva-game-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "korolivstva-game",
+            storageBucket: "korolivstva-game.firebasestorage.app",
+            messagingSenderId: "942493114420",
+            appId: "1:942493114420:web:02e95717b391558a732a61",
+            measurementId: "G-NZ1MX0WYPZ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Робимо функції доступними глобально
+        window.Firebase = { db, ref, set, onValue, remove, update, onDisconnect, push, child };
+        
+        window.initGameWithFirebase();
+    </script>
+
+    <!-- ЛОГІКА ГРИ -->
     <script>
-        // ============================================
-        // НАЛАШТУВАННЯ АВТОРИЗАЦІЇ
-        // ============================================
-        const TWITCH_CLIENT_ID = "7q3aabrwi1obc4nqy1jubzg1ydbnl2"; // Ваш ID зі скріншота
-        
-        // Автоматично визначаємо адресу сайту для повернення
-        const REDIRECT_URI = window.location.origin + window.location.pathname;
+        let myName = "";
+        let myId = localStorage.getItem('myGameId') || Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('myGameId', myId);
 
-        // ============================================
-        // ЛОГІКА ГРИ
-        // ============================================
         let players = {};
+        let currentTurn = 0;
         let gameActive = false;
-        let currentTurn = 1;
-        let maxHp = 200;
-        let playerCounter = 1;
-        let gameMode = '2v2';
-        
-        let gameTimeLeft = 600;
-        let turnTimeLeft = 0;
-        let gameTimerInterval = null;
-        let turnTimerInterval = null;
-        let myName = ""; 
 
-        const CLASSES = {
-            'atk': { name: 'Атакуючий', emoji: '⚔️', dmgBonus: 1.2, dmgTaken: 1.0, hpMult: 0.9 },
-            'def': { name: 'Захисник',  emoji: '🛡️', dmgBonus: 1.0, dmgTaken: 0.85, hpMult: 1.25 },
-            'mag': { name: 'Маг',       emoji: '🔮', dmgBonus: 0.9, dmgTaken: 1.0, hpMult: 1.0 },
-        };
-
-        function getClassData(key) { return CLASSES[key] || CLASSES['atk']; }
-
-        // --- ІНІЦІАЛІЗАЦІЯ ТА ПЕРЕВІРКА ПОВЕРНЕННЯ З TWITCH ---
-        window.onload = function() {
-            // 1. Налаштовуємо посилання для Twitch
-            const twitchBtn = document.getElementById('twitch-login-btn');
-            twitchBtn.href = `https://id.twitch.tv/oauth2/authorize?client_id=${TWITCH_CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=token&scope=user:read:email`;
-
-            // 2. Перевіряємо, чи ми повернулися з Twitch (чи є токен у посиланні)
-            const hash = window.location.hash;
-            if (hash.includes("access_token")) {
-                // Витягуємо токен
-                const params = new URLSearchParams(hash.substring(1));
-                const token = params.get("access_token");
-                
-                if (token) {
-                    // Очищаємо URL, щоб токен не висів у адресному рядку
-                    history.replaceState(null, null, ' ');
-                    
-                    // Оскільки ми не можемо запитати нікнейм через CORS, 
-                    // ми візьмемо унікальний ID з токена (або просто випадкове число)
-                    // і зробимо з нього ім'я гравця.
-                    // (Це найпростіший спосіб без сервера)
-                    const fakeId = Math.floor(Math.random() * 9000) + 1000;
-                    const twitchName = `Twitch_${fakeId}`;
-                    
-                    loginUser(twitchName);
-                    alert("Вхід через Twitch успішний! Ваш нік: " + twitchName);
-                }
-            }
-        };
-
-        function loginUser(name) {
-            myName = name;
-            document.getElementById('auth-screen').style.opacity = '0';
-            setTimeout(() => {
-                document.getElementById('auth-screen').style.display = 'none';
-                document.getElementById('game-main').style.display = 'flex';
-            }, 500);
-
-            document.getElementById('player-info').innerText = `Вітаємо, ${name}!`;
-            log(`👋 Вітаємо, ${name}! Обирайте режим та приєднуйтесь до гри.`);
-        }
-
-        function loginAsGuest() {
-            let name = document.getElementById('auth-name-input').value.trim();
-            if (!name) { alert("Будь ласка, введіть ім'я!"); return; }
-            loginUser(name);
-        }
-
-        function log(msg) {
-            const box = document.getElementById('log');
-            const entry = document.createElement('div');
-            entry.innerText = msg;
-            box.appendChild(entry);
-            box.scrollTop = box.scrollHeight;
-        }
-
-        // --- ТАЙМЕРИ ---
-        function startGameTimer() {
-            gameTimeLeft = 600;
-            clearInterval(gameTimerInterval);
-            gameTimerInterval = setInterval(() => {
-                if (!gameActive) return;
-                gameTimeLeft--;
-                let m = Math.floor(gameTimeLeft / 60);
-                let s = gameTimeLeft % 60;
-                document.getElementById('timer').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
-                if (gameTimeLeft <= 0) {
-                    clearInterval(gameTimerInterval);
-                    log("⏱️ Час вийшов!");
-                    endGame(null);
-                }
-            }, 1000);
-        }
-
-        function startTurnTimer() {
-            turnTimeLeft = 30;
-            clearInterval(turnTimerInterval);
-            document.getElementById('turn-timer').innerText = `⏳ ${turnTimeLeft}с`;
-            
-            turnTimerInterval = setInterval(() => {
-                if (!gameActive) return;
-                turnTimeLeft--;
-                document.getElementById('turn-timer').innerText = `⏳ ${turnTimeLeft}с`;
-                if (turnTimeLeft <= 0) {
-                    clearInterval(turnTimerInterval);
-                    const p = players[Object.keys(players)[currentTurn-1]];
-                    log(`⌛ ${p.name} не встиг зробити хід!`);
-                    nextTurn();
-                }
-            }, 1000);
-        }
-
-        // --- РЕЖИМИ ---
-        function setMode(mode) {
-            if (gameActive) { log("⚠️ Не можна змінювати режим під час гри!"); return; }
-            gameMode = mode;
-            document.querySelectorAll('.row:first-child .btn').forEach(b => b.classList.remove('active-mode'));
-            document.getElementById(`mode-btn-${mode}`).classList.add('active-mode');
-
-            if (mode === '2v2') {
-                document.getElementById('mode-subtitle').innerText = "⚔️ Битва 2 на 2 ⚔️";
-                showElements(['block-p1', 'block-p2', 'block-p3', 'block-p4'], ['stat-p1', 'stat-p2', 'stat-p3', 'stat-p4']);
-            } else if (mode === 'ffa') {
-                document.getElementById('mode-subtitle').innerText = "⚔️ Всі проти всіх ⚔️";
-                showElements(['block-p1', 'block-p2', 'block-p3', 'block-p4'], ['stat-p1', 'stat-p2', 'stat-p3', 'stat-p4']);
-            } else if (mode === '1v1') {
-                document.getElementById('mode-subtitle').innerText = "⚔️ Дуель 1 на 1 ⚔️";
-                showElements(['block-p1', 'block-p2'], ['stat-p1', 'stat-p2']);
-            }
-            log(`🎯 Режим змінено на: ${mode.toUpperCase()}`);
-        }
-
-        function showElements(blocks, stats) {
-            document.querySelectorAll('.player-block').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.player-card').forEach(el => el.classList.add('hidden'));
-            blocks.forEach(id => document.getElementById(id).classList.remove('hidden'));
-            stats.forEach(id => document.getElementById(id).classList.remove('hidden'));
-        }
-
-        // --- ДОЄДНАННЯ ---
-        function joinGame() {
-            if (gameActive) { log("⚠️ Гра вже йде!"); return; }
-            const maxPlayers = (gameMode === '1v1') ? 2 : 4;
-            if (Object.keys(players).length >= maxPlayers) { log("⚠️ Місця вже зайняті!"); return; }
-            if (players[myName]) { log("⚠️ Ви вже доєдналися!"); return; }
-
-            let index = playerCounter;
-            let team = (gameMode === '2v2') ? ((index % 2 !== 0) ? 1 : 2) : index;
-
-            players[myName] = { name: myName, index, team, hp: maxHp, class: 'atk', power: 0 };
-            playerCounter++;
-            
-            log(`⚜️ ${myName} доєднався!`);
-            updateUI();
-
-            if (Object.keys(players).length === maxPlayers) {
-                setTimeout(startGame, 1000);
-            }
-        }
-
-        function startGame() {
-            gameActive = true;
-            currentTurn = 1;
-            log("👑 БИТВА ПОЧАЛАСЯ!");
-            document.getElementById('game-state').innerText = "⚔️ БИТВА!";
-            
-            Object.values(players).forEach(p => {
-                p.hp = Math.round(maxHp * getClassData(p.class).hpMult);
-                p.maxHp = p.hp;
-            });
-            
-            updateUI();
-            startGameTimer();
-            updateTurn();
-        }
-
-        function setClass(cls) {
-            if (gameActive) { log("⚠️ Не можна міняти клас під час гри!"); return; }
-            const p = players[myName]; 
-            if (!p) { log("⚠️ Спочатку доєднайтесь до гри!"); return; }
-            p.class = cls;
-            log(`⚔️ ${p.name} обрав клас: ${getClassData(cls).emoji} ${getClassData(cls).name}`);
-            updateUI();
-        }
-
-        // --- ІГРОВІ ДІЇ ---
-        function drawCard() {
-            if (!gameActive) return;
-            const p = players[Object.keys(players)[currentTurn - 1]]; 
-            
-            if (p.name !== myName) {
-                log(`⏳ Дочекайтеся свого ходу! Зараз ходить ${p.name}.`);
+        // ============================================
+        // ІНІЦІАЛІЗАЦІЯ
+        // ============================================
+        window.initGameWithFirebase = function() {
+            if (!window.Firebase) {
+                setTimeout(window.initGameWithFirebase, 100);
                 return;
             }
 
-            const chance = Math.random() * 100;
-            let type = 'damage', val = Math.floor(Math.random()*10)+1;
-            let icon = '🗡️';
-
-            if (chance > 80 && chance <= 90) { type = 'heal'; val = 20; icon = '🧪'; }
-            else if (chance > 90) { type = 'shield'; val = 0; icon = '🛡️'; }
-
-            const slot = document.getElementById(`p${p.index}-card`);
-            slot.classList.add('played');
-            slot.querySelector('.card-icon').innerText = icon;
-            slot.querySelector('.card-value').innerText = type === 'shield' ? 'Щит' : `${val > 0 ? '-' : ''}${val}`;
-
-            log(`🎴 ${p.name} витягнув ${icon} (${val})`);
+            // Слухаємо зміни в базі даних
+            const gameStateRef = window.Firebase.ref(window.Firebase.db, 'gameState');
             
-            if (type === 'damage') {
-                const targetName = (gameMode === 'ffa') 
-                    ? Object.keys(players).find(n => n !== p.name)
-                    : Object.keys(players).find(n => players[n].team !== p.team);
-                
-                const target = players[targetName];
-                if (target) {
-                    let finalDmg = Math.round(val * getClassData(p.class).dmgBonus * getClassData(target.class).dmgTaken);
-                    target.hp -= finalDmg;
-                    if (target.hp < 0) target.hp = 0;
-                    log(`💥 ${p.name} завдав ${finalDmg} шкоди ${target.name}`);
-                    p.power += 1;
-                    
-                    if (target.hp <= 0) {
-                        log(`💀 ${target.name} загинув!`);
-                        endGame(p);
-                        return;
-                    }
-                }
-            }
-
-            updateUI();
-            setTimeout(() => {
-                slot.classList.remove('played');
-                slot.querySelector('.card-icon').innerText = '?';
-                slot.querySelector('.card-value').innerText = '';
-                nextTurn();
-            }, 1500);
-        }
-
-        function drawPower() {
-            if (!gameActive) return;
-            const p = players[Object.keys(players)[currentTurn - 1]];
-            if (p.name !== myName) { log(`⏳ Дочекайтеся свого ходу!`); return; }
-            
-            if (p.power < 10) { log("⚠️ Потрібно 10 сили!"); return; }
-            p.power = 0;
-            log(`⚡ ${p.name} використав СУПЕР-АТАКУ!`);
-            
-            const targetName = (gameMode === 'ffa') 
-                    ? Object.keys(players).find(n => n !== p.name)
-                    : Object.keys(players).find(n => players[n].team !== p.team);
-            
-            const target = players[targetName];
-            if (target) {
-                target.hp -= 35;
-                if (target.hp < 0) target.hp = 0;
-                log(`💥 35 ШКОДИ ${target.name}!`);
-                if (target.hp <= 0) {
-                    log(`💀 ${target.name} загинув!`);
-                    endGame(p);
+            window.Firebase.onValue(gameStateRef, (snapshot) => {
+                const data = snapshot.val();
+                if (!data) {
+                    // Якщо база порожня, створюємо початковий стан
+                    window.Firebase.set(gameStateRef, {
+                        players: {},
+                        currentTurn: 0,
+                        log: [{ text: "Гра створена! Очікування гравців...", time: Date.now() }]
+                    });
                     return;
                 }
+
+                players = data.players || {};
+                currentTurn = data.currentTurn || 0;
+                gameActive = Object.keys(players).length > 0;
+
+                renderPlayers();
+                updateTurnUI();
+                renderLog(data.log || []);
+            });
+        };
+
+        // ============================================
+        // ВХІД У ГРУ
+        // ============================================
+        function loginUser() {
+            const nameInput = document.getElementById('auth-name-input').value.trim();
+            if (!nameInput) { alert("Введіть ім'я!"); return; }
+
+            myName = nameInput;
+
+            // Додаємо себе в базу
+            const playerRef = window.Firebase.ref(window.Firebase.db, 'gameState/players/' + myId);
+            window.Firebase.set(playerRef, {
+                name: myName,
+                hp: 200,
+                maxHp: 200,
+                class: 'atk',
+                joinedAt: Date.now()
+            });
+
+            // Налаштовуємо видалення при закритті вкладки
+            window.Firebase.onDisconnect(playerRef).remove();
+
+            // Додаємо в лог
+            const logRef = window.Firebase.ref(window.Firebase.db, 'gameState/log');
+            const newMsg = { text: `[Система] Гравець ${myName} приєднався!`, time: Date.now() };
+            window.Firebase.push(logRef, newMsg);
+
+            // Якщо це перший гравець, робимо його хід
+            const playersRef = window.Firebase.ref(window.Firebase.db, 'gameState/players');
+            window.Firebase.onValue(playersRef, (snapshot) => {
+                const currentPlayers = snapshot.val();
+                if (currentPlayers && Object.keys(currentPlayers).length === 1 && !currentTurn) {
+                    window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), { currentTurn: myId });
+                }
+            }, { onlyOnce: true });
+
+            // Ховаємо екран входу
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('game-main').style.display = 'flex';
+            document.getElementById('player-info').innerText = `Ви граєте як: ${myName}`;
+        }
+
+        // ============================================
+        // РЕНДЕР ГРАВЦІВ
+        // ============================================
+        function renderPlayers() {
+            const container = document.getElementById('players-container');
+            container.innerHTML = '';
+
+            const playerIds = Object.keys(players);
+            if (playerIds.length === 0) {
+                container.innerHTML = '<div style="color: #d4af37; text-align: center; width: 100%; font-size: 24px;">Очікування гравців...</div>';
+                return;
             }
-            updateUI();
-            nextTurn();
+
+            playerIds.forEach((id) => {
+                const p = players[id];
+                const isMe = id === myId;
+                const isMyTurn = id === currentTurn;
+                
+                const div = document.createElement('div');
+                div.style.cssText = `
+                    display: flex; flex-direction: column; align-items: center; gap: 10px;
+                    padding: 20px; border-radius: 15px; border: 3px solid ${isMyTurn ? '#ffd700' : '#8b6914'};
+                    background: rgba(0,0,0,0.5); min-width: 200px;
+                    box-shadow: ${isMyTurn ? '0 0 30px #ffd700' : 'none'};
+                `;
+                
+                div.innerHTML = `
+                    <div style="font-size: 24px; color: ${isMyTurn ? '#ffd700' : '#d4af37'}; font-weight: bold;">
+                        ${isMyTurn ? '👉 ' : ''}${p.name} ${isMe ? '(Ви)' : ''}
+                    </div>
+                    <div style="font-size: 40px;">⚔️</div>
+                    <div style="color: #ff4444; font-size: 18px; font-weight: bold;">❤️ ${p.hp} / ${p.maxHp}</div>
+                    <div style="background: #0a0500; width: 100%; height: 15px; border: 1px solid #8b6914; border-radius: 5px; overflow: hidden;">
+                        <div style="background: linear-gradient(90deg, #ff4444, #ff8888); width: ${(p.hp/p.maxHp)*100}%; height: 100%; transition: width 0.3s;"></div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // ============================================
+        // ХІД ГРИ
+        // ============================================
+        function drawCard() {
+            if (!window.Firebase) return;
+            const playerIds = Object.keys(players);
+            if (playerIds.length < 2) { addLog("⏳ Потрібно хоча б 2 гравці для гри!"); return; }
+
+            if (currentTurn !== myId) {
+                const turnName = players[currentTurn]?.name || "хтось";
+                addLog(`⏳ Дочекайтеся свого ходу! Зараз ходить ${turnName}.`);
+                return;
+            }
+
+            const myPlayer = players[myId];
+            if (myPlayer.hp <= 0) return;
+
+            // Логіка карти
+            const chance = Math.random() * 100;
+            let dmg = 0;
+
+            if (chance > 40) {
+                dmg = Math.floor(Math.random() * 20) + 10;
+                const enemyId = playerIds.find(id => id !== myId);
+                
+                if (enemyId) {
+                    const enemy = players[enemyId];
+                    const newHp = Math.max(0, enemy.hp - dmg);
+                    window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId), { hp: newHp });
+                    addLog(`🗡️ ${myPlayer.name} атакував ${enemy.name} на ${dmg} шкоди!`);
+                }
+            } else {
+                const heal = 15;
+                const newHp = Math.min(myPlayer.maxHp, myPlayer.hp + heal);
+                window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + myId), { hp: newHp });
+                addLog(`🧪 ${myPlayer.name} вилікувався на ${heal} HP!`);
+            }
+
+            // Передаємо хід
+            const nextTurnIndex = (playerIds.indexOf(myId) + 1) % playerIds.length;
+            const nextTurnId = playerIds[nextTurnIndex];
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), { currentTurn: nextTurnId });
         }
 
         function skipTurn() {
-            if (!gameActive) return;
-            const p = players[Object.keys(players)[currentTurn - 1]];
-            if (p.name !== myName) { log(`⏳ Дочекайтеся свого ходу!`); return; }
-            log(`🧊 ${p.name} пропустив хід.`);
-            nextTurn();
-        }
-
-        function nextTurn() {
-            clearInterval(turnTimerInterval);
-            const maxPlayers = (gameMode === '1v1') ? 2 : 4;
-            currentTurn = currentTurn >= maxPlayers ? 1 : currentTurn + 1;
-            if (!players[Object.keys(players)[currentTurn - 1]]) currentTurn = 1;
-            updateTurn();
-            startTurnTimer();
-        }
-
-        function updateTurn() {
-            document.querySelectorAll('.player-circle').forEach(el => el.classList.remove('my-turn'));
-            const p = players[Object.keys(players)[currentTurn - 1]];
+            if (!window.Firebase) return;
+            if (currentTurn !== myId) { addLog("⏳ Зараз не ваш хід!"); return; }
             
-            const isMyTurn = (p && p.name === myName);
-            document.getElementById('btn-draw').disabled = !isMyTurn;
-            document.getElementById('btn-power').disabled = !isMyTurn;
-            document.getElementById('btn-skip').disabled = !isMyTurn;
-
-            if (p) {
-                document.getElementById(`p${p.index}-circle`).classList.add('my-turn');
-                document.getElementById('turn-indicator').innerText = `Хід: ${p.name} ${isMyTurn ? '(ВАШ)' : ''}`;
-            }
+            const playerIds = Object.keys(players);
+            const nextTurnIndex = (playerIds.indexOf(myId) + 1) % playerIds.length;
+            const nextTurnId = playerIds[nextTurnIndex];
+            
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), { currentTurn: nextTurnId });
+            addLog(`🧊 ${players[myId].name} пропустив хід.`);
         }
 
-        // --- КІНЕЦЬ ГРИ ---
-        function endGame(winnerPlayer) {
-            gameActive = false;
-            clearInterval(gameTimerInterval);
-            clearInterval(turnTimerInterval);
-            document.getElementById('btn-draw').disabled = true;
-            document.getElementById('btn-power').disabled = true;
-            document.getElementById('btn-skip').disabled = true;
+        // ============================================
+        // ЛОГ ТА UI
+        // ============================================
+        function addLog(text) {
+            const logRef = window.Firebase.ref(window.Firebase.db, 'gameState/log');
+            const newMsg = { text: text, time: Date.now() };
+            window.Firebase.push(logRef, newMsg);
+        }
 
-            if (winnerPlayer) {
-                log(`🏆 ПЕРЕМОГА: ${winnerPlayer.name}!`);
-                document.getElementById('game-state').innerText = `👑 Перемога: ${winnerPlayer.name}`;
+        function renderLog(logs) {
+            const logBox = document.getElementById('log');
+            // logs - це об'єкт з ключами
+            const sortedLogs = Object.values(logs).sort((a, b) => a.time - b.time);
+            // Показуємо останні 15 повідомлень
+            const recentLogs = sortedLogs.slice(-15);
+            logBox.innerHTML = recentLogs.map(item => `<div>${item.text}</div>`).join('');
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        function updateTurnUI() {
+            const indicator = document.getElementById('turn-indicator');
+            if (!indicator) return;
+
+            if (currentTurn === myId) {
+                indicator.innerText = "⚔️ ВАШ ХІД!";
+                indicator.style.color = "#00ff88";
+                indicator.style.borderColor = "#00ff88";
+            } else if (currentTurn && players[currentTurn]) {
+                indicator.innerText = `Хід: ${players[currentTurn].name}`;
+                indicator.style.color = "#ffd700";
+                indicator.style.borderColor = "#ffd700";
             } else {
-                log("🤝 НІЧИЯ!");
-                document.getElementById('game-state').innerText = "🤝 Нічия";
+                indicator.innerText = "Очікування...";
+                indicator.style.color = "#ffd700";
+                indicator.style.borderColor = "#ffd700";
             }
-        }
-
-        // --- UI ---
-        function updateUI() {
-            Object.values(players).forEach(p => {
-                const idx = p.index;
-                document.getElementById(`p${idx}-name`).innerText = p.name;
-                document.getElementById(`s-p${idx}-name`).innerText = p.name;
-                
-                const circle = document.getElementById(`p${idx}-circle`);
-                circle.setAttribute('data-class', p.class);
-                document.getElementById(`p${idx}-avatar`).innerText = getClassData(p.class).emoji;
-                
-                const hpPercent = (p.hp / p.maxHp) * 100;
-                document.getElementById(`p${idx}-hp-fill`).style.width = `${hpPercent}%`;
-                document.getElementById(`p${idx}-hp-text`).innerText = `${p.hp} / ${p.maxHp}`;
-                
-                document.getElementById(`p${idx}-power`).innerText = `⚡${p.power}/10`;
-            });
         }
     </script>
 </body>
