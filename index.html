@@ -314,10 +314,12 @@
         let currentTurn = null;
         let currentMode = '2v2';
         let currentMaxHp = 200;
+        let isAdmin = false;
 
-        // --- АДМІН ПАНЕЛЬ ---
+        // --- АДМІН ПАНЕЛЬ (Ctrl+Shift+Q) ---
         document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+            if (e.ctrlKey && e.shiftKey && e.key === 'Q') {
+                isAdmin = true;
                 document.getElementById('admin-panel').style.display = 'block';
             }
         });
@@ -438,7 +440,6 @@
                     document.getElementById('admin-hp').value = currentMaxHp;
                     document.getElementById('admin-mode').value = currentMode;
                     
-                    // Оновлюємо текст режиму
                     if (currentMode === 'ffa') document.getElementById('mode-subtitle').innerText = '⚔️ Всі проти всіх ⚔️';
                     else if (currentMode === '1v1') document.getElementById('mode-subtitle').innerText = '⚔️ Дуель 1 на 1 ⚔️';
                     else document.getElementById('mode-subtitle').innerText = '⚔️ Битва 2 на 2 ⚔️';
@@ -466,12 +467,12 @@
         };
 
         function setMode(mode) {
-            // Тільки якщо це адмін (перевіряємо, чи є він у списку)
-            // Для простоти дозволимо всім, хто має доступ до консолі, або просто через адмін-панель
-            if (confirm("Змінити режим на " + mode + "?")) {
-                window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/settings'), { mode: mode });
-                addLog(`[Система] Режим змінено на ${mode.toUpperCase()}`);
+            if (!isAdmin) {
+                addLog("⛔ Тільки адміністратор може змінювати режим! (Ctrl+Shift+Q)");
+                return;
             }
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/settings'), { mode: mode });
+            addLog(`[Адмін] Режим змінено на ${mode.toUpperCase()}`);
         }
 
         function loginUser() {
@@ -479,10 +480,26 @@
             if (!nameInput) { alert("Введіть ім'я!"); return; }
             myName = nameInput;
 
+            // Ховаємо екран входу
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('game-main').style.display = 'flex';
+            document.getElementById('player-info').innerText = `Ви: ${myAvatar} ${myName}`;
+        }
+
+        function joinGame() {
+            if (!myName) return;
+            
             const playerRef = window.Firebase.ref(window.Firebase.db, 'gameState/players/' + myId);
             window.Firebase.set(playerRef, {
-                name: myName, avatar: myAvatar, hp: currentMaxHp, maxHp: currentMaxHp, class: 'atk', id: myId, joinedAt: Date.now()
+                name: myName, 
+                avatar: myAvatar, 
+                hp: currentMaxHp, 
+                maxHp: currentMaxHp, 
+                class: 'atk', 
+                id: myId, 
+                joinedAt: Date.now()
             });
+            
             window.Firebase.onDisconnect(playerRef).remove();
 
             const logRef = window.Firebase.ref(window.Firebase.db, 'gameState/log');
@@ -494,16 +511,9 @@
                     window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), { currentTurn: myId });
                 }
             }, { onlyOnce: true });
-
-            document.getElementById('auth-screen').style.display = 'none';
-            document.getElementById('game-main').style.display = 'flex';
-            document.getElementById('player-info').innerText = `Ви: ${myAvatar} ${myName}`;
-        }
-
-        function joinGame() {
-            // Ця кнопка просто дублює логіку входу, якщо гравець вже авторизувався
-            if (!myName) return;
-            addLog(`⚜️ ${myName} натиснув "Доєднатися"`);
+            
+            document.getElementById('btn-join').disabled = true;
+            document.getElementById('btn-join').innerText = "✅ Ви в грі";
         }
 
         function setClass(cls) {
