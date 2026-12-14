@@ -21,7 +21,6 @@
             font-family: 'Cinzel', serif;
         }
 
-        /* ===== ЕКРАН ВХОДУ ===== */
         #auth-screen {
             position: fixed;
             inset: 0;
@@ -116,7 +115,6 @@
 
         .auth-btn.play:hover { transform: scale(1.03); box-shadow: 0 0 25px #ffd700; }
 
-        /* ===== ОСНОВНА ОБГОРТКА ===== */
         #game-main {
             display: none;
             width: 100%;
@@ -130,7 +128,6 @@
             align-items: center;
         }
 
-        /* ===== ІГРОВЕ ПОЛЕ (ЗБІЛЬШЕНО) ===== */
         #game-wrapper {
             width: 1920px;
             height: 1080px;
@@ -250,7 +247,6 @@
             50% { transform: scale(1.05); }
         }
 
-        /* ===== HP ЛІНІЯ (БІЛЬША) ===== */
         .hp-mini {
             width: 150px;
             text-align: center;
@@ -336,7 +332,6 @@
             color: #f4e4c1;
         }
 
-        /* ===== ПАНЕЛЬ КЕРУВАННЯ ===== */
         .controls-panel {
             width: 100%;
             padding: 10px 16px;
@@ -400,7 +395,6 @@
         .btn.super { background: linear-gradient(180deg, #ff00ff, #990099); color: #fff; }
         .btn.surrender { background: linear-gradient(180deg, #ff0000, #990000); color: #fff; }
 
-        /* ===== АНІМАЦІЇ ===== */
         @keyframes damageFly {
             0% { opacity: 1; transform: translate(-50%, 0) scale(0.5); }
             20% { opacity: 1; transform: translate(-50%, -20px) scale(1.3); }
@@ -446,7 +440,6 @@
             animation: cardAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* ===== МОНЕТКА ===== */
         #coin-overlay {
             display: none;
             position: fixed;
@@ -529,7 +522,6 @@
 </head>
 <body>
 
-    <!-- ЕКРАН ВХОДУ -->
     <div id="auth-screen">
         <div class="auth-box">
             <div class="auth-title">КОРОЛІВСТВА</div>
@@ -540,13 +532,11 @@
         </div>
     </div>
 
-    <!-- МОНЕТКА -->
     <div id="coin-overlay">
         <div class="coin" id="coin-el">🪙</div>
         <div class="coin-text" id="coin-text">Кидаємо монетку...</div>
     </div>
 
-    <!-- САМА ГРА -->
     <div id="game-main">
         <div class="game-shell">
             <div id="game-wrapper">
@@ -615,7 +605,6 @@
         </div>
     </div>
 
-    <!-- FIREBASE -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, set, onValue, remove, update, onDisconnect, push } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
@@ -637,7 +626,6 @@
         window.initGameWithFirebase();
     </script>
 
-    <!-- ЛОГІКА -->
     <script>
         let myName = "";
         let myAvatar = "⚔️";
@@ -658,26 +646,10 @@
         const AVATARS = ['⚔️', '🛡️', '🔮', '👑', '🦁', '🐉', '🦊', '🐸', '🦅', '🐙', '🧙', '🥷', '🧝', '🧛'];
 
         const CLASSES = {
-            atk: {
-                name: 'Атака',
-                emoji: '⚔️',
-                desc: 'Атака: звичайна карта дає 18-26 шкоди. Супер удар 35-50.'
-            },
-            def: {
-                name: 'Захист',
-                emoji: '🛡️',
-                desc: 'Захист: +25% HP, карта захисту блокує удар, супер удар 20-30.'
-            },
-            mag: {
-                name: 'Магія',
-                emoji: '🔮',
-                desc: 'Магія: карта накладає ефект (підпал/заморозка/отрута). Супер 28-42.'
-            },
-            arc: {
-                name: 'Лучник',
-                emoji: '🏹',
-                desc: 'Лучник: карта пробиває щит і додає шкоду. Супер 30-45.'
-            }
+            atk: { name: 'Атака', emoji: '⚔️', desc: 'Атака: звичайна карта дає 18-26 шкоди. Супер удар 35-50.' },
+            def: { name: 'Захист', emoji: '🛡️', desc: 'Захист: +25% HP, карта захисту блокує удар, супер удар 20-30.' },
+            mag: { name: 'Магія', emoji: '🔮', desc: 'Магія: карта накладає ефект (підпал/заморозка/отрута). Супер 28-42.' },
+            arc: { name: 'Лучник', emoji: '🏹', desc: 'Лучник: карта пробиває щит і додає шкоду. Супер 30-45.' }
         };
 
         function getRequiredPlayers() {
@@ -709,39 +681,34 @@
                 osc.frequency.exponentialRampToValueAtTime(100, now + 0.2);
                 gain.gain.setValueAtTime(0.5, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-                osc.start(now);
-                osc.stop(now + 0.3);
+                osc.start(now); osc.stop(now + 0.3);
             } else if (type === 'heal') {
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(500, now);
                 osc.frequency.exponentialRampToValueAtTime(1000, now + 0.3);
                 gain.gain.setValueAtTime(0.3, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
-                osc.start(now);
-                osc.stop(now + 0.4);
+                osc.start(now); osc.stop(now + 0.4);
             } else if (type === 'card') {
                 osc.type = 'square';
                 osc.frequency.setValueAtTime(800, now);
                 gain.gain.setValueAtTime(0.1, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-                osc.start(now);
-                osc.stop(now + 0.1);
+                osc.start(now); osc.stop(now + 0.1);
             } else if (type === 'turn') {
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(400, now);
                 osc.frequency.linearRampToValueAtTime(600, now + 0.2);
                 gain.gain.setValueAtTime(0.2, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-                osc.start(now);
-                osc.stop(now + 0.3);
+                osc.start(now); osc.stop(now + 0.3);
             } else if (type === 'victory') {
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(523, now);
                 osc.frequency.linearRampToValueAtTime(1047, now + 0.5);
                 gain.gain.setValueAtTime(0.35, now);
                 gain.gain.exponentialRampToValueAtTime(0.01, now + 0.8);
-                osc.start(now);
-                osc.stop(now + 0.8);
+                osc.start(now); osc.stop(now + 0.8);
             }
         }
 
@@ -783,14 +750,8 @@
             const playerRef = window.Firebase.ref(window.Firebase.db, 'gameState/players/' + myId);
 
             window.Firebase.set(playerRef, {
-                name: myName,
-                avatar: myAvatar,
-                hp: currentMaxHp,
-                maxHp: currentMaxHp,
-                class: 'atk',
-                id: myId,
-                joinedAt: Date.now(),
-                mana: 0
+                name: myName, avatar: myAvatar, hp: currentMaxHp, maxHp: currentMaxHp,
+                class: 'atk', id: myId, joinedAt: Date.now(), mana: 0
             });
 
             window.Firebase.remove(window.Firebase.ref(window.Firebase.db, 'gameState/waitingRoom/' + myId));
@@ -800,25 +761,15 @@
         }
 
         function setClass(cls) {
-            if (!players[myId]) {
-                addLog("⚠️ Спочатку натисніть «Доєднатися до бою».");
-                return;
-            }
-            if (currentTurn !== myId && currentTurn !== null) {
-                addLog("⚠️ Не можна міняти клас, коли не ваш хід!");
-                return;
-            }
+            if (!players[myId]) { addLog("⚠️ Спочатку натисніть «Доєднатися до бою»."); return; }
+            if (currentTurn !== myId && currentTurn !== null) { addLog("⚠️ Не можна міняти клас, коли не ваш хід!"); return; }
 
             let hpValue = currentMaxHp;
             if (cls === 'def') hpValue = Math.round(currentMaxHp * 1.25);
 
             window.Firebase.update(
                 window.Firebase.ref(window.Firebase.db, 'gameState/players/' + myId),
-                {
-                    class: cls,
-                    maxHp: hpValue,
-                    hp: Math.min(players[myId].hp, hpValue)
-                }
+                { class: cls, maxHp: hpValue, hp: Math.min(players[myId].hp, hpValue) }
             );
 
             document.getElementById('class-desc').innerText = CLASSES[cls].desc;
@@ -834,10 +785,7 @@
         }
 
         function drawCard() {
-            if (!players[myId]) {
-                addLog("⏳ Дочекайтеся приєднання до бою.");
-                return;
-            }
+            if (!players[myId]) { addLog("⏳ Дочекайтеся приєднання до бою."); return; }
 
             const required = getRequiredPlayers();
             if (Object.keys(players).length < required) {
@@ -845,44 +793,25 @@
                 return;
             }
 
-            if (currentTurn !== myId) {
-                addLog("⏳ Дочекайтеся свого ходу.");
-                return;
-            }
-
+            if (currentTurn !== myId) { addLog("⏳ Дочекайтеся свого ходу."); return; }
             playCard(myId);
         }
 
         function drawPower() {
             if (!players[myId]) return;
-
             const p = players[myId];
-            if ((p.mana || 0) < 10) {
-                addLog("⚡ Недостатньо мани для супер-удару (потрібно 10).");
-                return;
-            }
-
-            if (currentTurn !== myId) {
-                addLog("⏳ Дочекайтеся свого ходу.");
-                return;
-            }
-
+            if ((p.mana || 0) < 10) { addLog("⚡ Недостатньо мани для супер-удару (потрібно 10)."); return; }
+            if (currentTurn !== myId) { addLog("⏳ Дочекайтеся свого ходу."); return; }
             useSuper(myId);
         }
 
         function skipTurn() {
             if (!players[myId]) return;
-            if (currentTurn !== myId) {
-                addLog("⏳ Дочекайтеся свого ходу.");
-                return;
-            }
+            if (currentTurn !== myId) { addLog("⏳ Дочекайтеся свого ходу."); return; }
 
             const ids = Object.keys(players);
             const nextId = ids[(ids.indexOf(myId) + 1) % ids.length];
-            window.Firebase.update(
-                window.Firebase.ref(window.Firebase.db, 'gameState'),
-                { currentTurn: nextId }
-            );
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), { currentTurn: nextId });
             addLog(`🧊 ${players[myId].name} пропустив хід.`);
         }
 
@@ -911,26 +840,17 @@
                     const dmg = Math.max(5, Math.floor(Math.random() * baseDamage) + 5);
                     const newHp = Math.max(0, enemy.hp - dmg);
 
-                    window.Firebase.update(
-                        window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId),
-                        { hp: newHp }
-                    );
+                    window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId), { hp: newHp });
 
                     const newMana = Math.min(10, (p.mana || 0) + 1);
-                    window.Firebase.update(
-                        window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId),
-                        { mana: newMana }
-                    );
+                    window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { mana: newMana });
 
                     addLog(`🗡️ ${p.name} вдарив ${enemy.name} на ${dmg} HP!`);
                     if (newHp <= 0) addLog(`💀 ${enemy.name} загинув!`);
                 } else {
                     const heal = 20;
                     const newHp = Math.min(p.maxHp, p.hp + heal);
-                    window.Firebase.update(
-                        window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId),
-                        { hp: newHp }
-                    );
+                    window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { hp: newHp });
                     addLog(`🧪 ${p.name} вилікувався на ${heal} HP!`);
                 }
 
@@ -957,15 +877,8 @@
 
             const newHp = Math.max(0, enemy.hp - dmg);
 
-            window.Firebase.update(
-                window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId),
-                { hp: newHp }
-            );
-
-            window.Firebase.update(
-                window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId),
-                { mana: 0 }
-            );
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId), { hp: newHp });
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { mana: 0 });
 
             showCardAnimation(playerId, '⚡');
             playSound('damage');
@@ -982,17 +895,11 @@
             const currentIndex = ids.indexOf(actorId);
             const nextId = ids[(currentIndex + 1) % ids.length];
 
-            window.Firebase.update(
-                window.Firebase.ref(window.Firebase.db, 'gameState'),
-                { currentTurn: nextId }
-            );
+            window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState'), { currentTurn: nextId });
         }
 
         function addLog(text) {
-            window.Firebase.push(
-                window.Firebase.ref(window.Firebase.db, 'gameState/log'),
-                { text, time: Date.now() }
-            );
+            window.Firebase.push(window.Firebase.ref(window.Firebase.db, 'gameState/log'), { text, time: Date.now() });
         }
 
         function renderLog(logs) {
@@ -1106,7 +1013,6 @@
             }
         }
 
-        /* ===== ТАЙМЕР ===== */
         function updateTimerDisplay() {
             const el = document.getElementById('timer');
             const t = Math.max(0, gameTimeLeft);
@@ -1135,7 +1041,7 @@
             timerInterval = null;
         }
 
-        /* ===== МОНЕТКА ===== */
+        /* ===== МОНЕТКА (ВИПРАВЛЕНО) ===== */
         function startCoinFlip() {
             if (coinFlipping) return;
             const ids = Object.keys(players).filter(id => players[id].hp > 0);
@@ -1159,10 +1065,13 @@
 
             setTimeout(() => {
                 text.innerText = `🎯 Першим ходить: ${winnerName}`;
+
+                // Встановлюємо хід ТІЛЬКИ після завершення монетки
                 window.Firebase.update(
                     window.Firebase.ref(window.Firebase.db, 'gameState'),
                     { currentTurn: winnerId }
                 );
+
                 addLog(`🪙 Монетка вирішила: першим ходить ${winnerName}`);
 
                 setTimeout(() => {
@@ -1242,7 +1151,7 @@
                 const required = getRequiredPlayers();
                 const count = Object.keys(players).length;
 
-                // Виправлено: запуск монетки також після 2 гравців у 1v1 і взагалі коли count === required
+                // Запуск монетки як тільки набралась потрібна кількість гравців і ще немає ходу
                 if (count === required && !currentTurn && !coinFlipping) {
                     startCoinFlip();
                 }
