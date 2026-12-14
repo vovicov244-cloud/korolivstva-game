@@ -11,8 +11,6 @@
             margin: 0; padding: 0; background: #110a05; 
             display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
             min-height: 100vh; overflow-x: hidden; font-family: 'Cinzel', serif;
-            /* Підняли контент трохи вище */
-            padding-top: 10px; 
         }
 
         /* --- АНІМАЦІЇ --- */
@@ -69,15 +67,15 @@
         /* --- ІГРОВЕ ПОЛЕ --- */
         #game-main { display: none; flex-direction: column; align-items: center; width: 100%; }
         #game-wrapper { width: 1920px; height: 1080px; transform: scale(0.65); transform-origin: center center; margin-bottom: -180px; transition: all 0.3s ease; }
-        #game-container { background: radial-gradient(ellipse at center, rgba(60, 40, 20, 0.95) 0%, rgba(20, 10, 5, 0.98) 100%); color: #f4e4c1; width: 100%; height: 100%; box-sizing: border-box; padding: 20px 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 8px solid #8b6914; box-shadow: inset 0 0 100px rgba(139, 105, 20, 0.3), inset 0 0 200px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 200, 100, 0.3); }
+        #game-container { background: radial-gradient(ellipse at center, rgba(60, 40, 20, 0.95) 0%, rgba(20, 10, 5, 0.98) 100%); color: #f4e4c1; width: 100%; height: 100%; box-sizing: border-box; padding: 30px 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 8px solid #8b6914; box-shadow: inset 0 0 100px rgba(139, 105, 20, 0.3), inset 0 0 200px rgba(0, 0, 0, 0.8), 0 0 60px rgba(255, 200, 100, 0.3); }
         
-        .header { text-align: center; margin-bottom: 5px; }
-        .header-crown { font-size: 45px; filter: drop-shadow(0 0 30px #ffd700); }
-        .header-title { font-size: 55px; font-weight: 900; background: linear-gradient(180deg, #ffd700 0%, #b8860b 50%, #8b6914 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 15px; margin: -10px 0 0 0; }
-        .header-subtitle { font-family: 'MedievalSharp', cursive; font-size: 20px; color: #b8860b; letter-spacing: 8px; }
+        .header { text-align: center; margin-bottom: 10px; }
+        .header-crown { font-size: 55px; filter: drop-shadow(0 0 30px #ffd700); }
+        .header-title { font-size: 65px; font-weight: 900; background: linear-gradient(180deg, #ffd700 0%, #b8860b 50%, #8b6914 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 15px; margin: -10px 0 0 0; }
+        .header-subtitle { font-family: 'MedievalSharp', cursive; font-size: 22px; color: #b8860b; letter-spacing: 8px; }
 
         .main-layout { display: flex; gap: 20px; flex-grow: 1; align-items: stretch; }
-        .battlefield { flex: 1; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, rgba(139, 105, 20, 0.15), rgba(0, 0, 0, 0.6)); border-radius: 20px; padding: 30px 20px; border: 4px double #8b6914; position: relative; }
+        .battlefield { flex: 1; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(135deg, rgba(139, 105, 20, 0.15), rgba(0, 0, 0, 0.6)); border-radius: 20px; padding: 40px 30px; border: 4px double #8b6914; position: relative; }
         
         .team-side { display: flex; flex-direction: column; align-items: center; gap: 12px; z-index: 2; width: 40%; }
         .team-label { font-size: 20px; font-weight: 900; padding: 5px 20px; border-radius: 10px; background: rgba(0, 0, 0, 0.6); border: 2px solid #8b6914; color: #ffd700; }
@@ -103,16 +101,18 @@
 
         .stats-area { display: flex; justify-content: space-between; gap: 30px; margin-top: 10px; }
         .stats-team { display: flex; flex: 1; gap: 15px; }
-        .player-card { flex: 1; background: rgba(20, 10, 5, 0.95); padding: 10px 20px; border-radius: 15px; border: 3px double #8b6914; position: relative; }
+        .player-card { flex: 1; background: rgba(20, 10, 5, 0.95); padding: 15px 30px; border-radius: 15px; border: 3px double #8b6914; position: relative; }
         .card-crest { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 36px; }
-        .name { font-size: 20px; text-align: center; color: #d4af37; margin-bottom: 5px; }
-        .hp-bar { width: 100%; height: 24px; background: #0a0500; border-radius: 5px; border: 2px solid #8b6914; }
+        .name { font-size: 24px; text-align: center; color: #d4af37; margin-bottom: 8px; }
+        .hp-bar { width: 100%; height: 28px; background: #0a0500; border-radius: 5px; border: 2px solid #8b6914; }
         .hp-fill { height: 100%; width: 100%; background: linear-gradient(180deg, #d4af37, #8b6914); transition: width 0.3s; }
-        .hp-text { font-size: 16px; color: #d4af37; text-align: center; margin-top: 3px; }
+        .hp-text { font-size: 18px; color: #d4af37; text-align: center; margin-top: 5px; }
+        .wl-power-row { display: flex; justify-content: center; gap: 12px; font-size: 13px; margin-bottom: 5px; }
+        .wl-text { color: #b8860b; }
 
-        .log-box { background: rgba(20, 10, 5, 0.95); height: 70px; padding: 10px 20px; border-radius: 10px; border: 3px double #8b6914; margin-top: 10px; font-size: 14px; overflow-y: auto; color: #f4e4c1; }
+        .log-box { background: rgba(20, 10, 5, 0.95); height: 90px; padding: 12px 25px; border-radius: 10px; border: 3px double #8b6914; margin-top: 15px; font-size: 16px; overflow-y: auto; color: #f4e4c1; }
 
-        .controls-panel { background: #1a1008; padding: 15px 30px; border-radius: 15px; border: 3px solid #8b6914; display: flex; flex-direction: column; gap: 15px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: scale(1.1); margin-bottom: 30px; width: 800px; }
+        .controls-panel { background: #1a1008; padding: 20px 40px; border-radius: 15px; border: 3px solid #8b6914; display: flex; flex-direction: column; gap: 15px; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.8); transform: scale(1.1); margin-bottom: 50px; width: 800px; }
         .row { display: flex; gap: 15px; align-items: center; justify-content: center; width: 100%; flex-wrap: wrap; }
         .btn { background: linear-gradient(180deg, #d4af37, #8b6914); color: #110a05; border: none; padding: 10px 20px; font-size: 16px; font-weight: 900; border-radius: 8px; cursor: pointer; font-family: 'Cinzel', serif; transition: 0.2s; text-transform: uppercase; }
         .btn:hover:not(:disabled) { transform: scale(1.05); background: linear-gradient(180deg, #ffd700, #b8860b); }
@@ -120,12 +120,6 @@
         .btn.attack { background: linear-gradient(180deg, #ff6b35, #b33000); color: white; }
         .btn.defend { background: linear-gradient(180deg, #4ecdc4, #1a887f); color: white; }
         .btn.magic { background: linear-gradient(180deg, #a06cd5, #5c2e8a); color: white; }
-
-        /* --- СЕКРЕТНА КНОПКА АДМІНА --- */
-        #secret-admin-btn {
-            position: fixed; top: 0; right: 0; width: 50px; height: 50px;
-            background: transparent; border: none; cursor: default; z-index: 10001;
-        }
 
         /* --- АДМІН ПАНЕЛЬ --- */
         #admin-panel {
@@ -182,9 +176,6 @@
     </style>
 </head>
 <body>
-
-    <!-- СЕКРЕТНА КНОПКА (Невидима) -->
-    <button id="secret-admin-btn" onclick="document.getElementById('admin-panel').style.display='block'"></button>
 
     <!-- АДМІН ПАНЕЛЬ -->
     <div id="admin-panel">
@@ -324,6 +315,14 @@
         let currentMode = '2v2';
         let currentMaxHp = 200;
         let isAdmin = false;
+
+        // --- АДМІН ПАНЕЛЬ (Ctrl+Shift+Q) ---
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && e.key === 'Q') {
+                isAdmin = true;
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        });
 
         function applyAdminSettings() {
             const newHp = parseInt(document.getElementById('admin-hp').value);
@@ -468,16 +467,12 @@
         };
 
         function setMode(mode) {
-            // Оскільки кнопки режиму тепер на екрані, дозволимо їх натискати всім, 
-            // але якщо хочете заборонити - розкоментуйте код нижче
-            /*
             if (!isAdmin) {
-                addLog("⛔ Тільки адміністратор може змінювати режим!");
+                addLog("⛔ Тільки адміністратор може змінювати режим! (Ctrl+Shift+Q)");
                 return;
             }
-            */
             window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/settings'), { mode: mode });
-            addLog(`[Система] Режим змінено на ${mode.toUpperCase()}`);
+            addLog(`[Адмін] Режим змінено на ${mode.toUpperCase()}`);
         }
 
         function loginUser() {
@@ -485,6 +480,7 @@
             if (!nameInput) { alert("Введіть ім'я!"); return; }
             myName = nameInput;
 
+            // Ховаємо екран входу
             document.getElementById('auth-screen').style.display = 'none';
             document.getElementById('game-main').style.display = 'flex';
             document.getElementById('player-info').innerText = `Ви: ${myAvatar} ${myName}`;
