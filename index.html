@@ -231,11 +231,6 @@
 
         .avatar-initial { font-size: 44px; color: #d4af37; font-weight: 900; }
 
-        .player-circle[data-class="atk"] { border-color: #ff6b35; box-shadow: 0 0 18px rgba(255, 107, 53, 0.5); }
-        .player-circle[data-class="def"] { border-color: #4ecdc4; box-shadow: 0 0 18px rgba(78, 205, 196, 0.5); }
-        .player-circle[data-class="mag"] { border-color: #a06cd5; box-shadow: 0 0 18px rgba(160, 108, 213, 0.5); }
-        .player-circle[data-class="arc"] { border-color: #9acd32; box-shadow: 0 0 18px rgba(154, 205, 50, 0.5); }
-
         .player-circle.my-turn {
             animation: pulse 1.5s infinite;
             border-color: #ffd700;
@@ -357,17 +352,6 @@
             flex-wrap: wrap;
         }
 
-        .class-row { padding-bottom: 6px; border-bottom: 1px solid #8b6914; }
-        .class-btn { min-width: 100px; }
-
-        .class-desc {
-            color: #d4af37;
-            font-family: 'MedievalSharp', cursive;
-            font-size: 12px;
-            text-align: center;
-            max-width: 820px;
-        }
-
         .btn {
             background: linear-gradient(180deg, #d4af37, #8b6914);
             color: #110a05;
@@ -388,10 +372,6 @@
         }
 
         .btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
-        .btn.attack { background: linear-gradient(180deg, #ff6b35, #b33000); color: #fff; }
-        .btn.defend { background: linear-gradient(180deg, #4ecdc4, #1a887f); color: #fff; }
-        .btn.magic { background: linear-gradient(180deg, #a06cd5, #5c2e8a); color: #fff; }
-        .btn.archer { background: linear-gradient(180deg, #9acd32, #4f7a00); color: #fff; }
         .btn.super { background: linear-gradient(180deg, #ff00ff, #990099); color: #fff; }
         .btn.surrender { background: linear-gradient(180deg, #ff0000, #990000); color: #fff; }
 
@@ -581,17 +561,6 @@
                     </div>
 
                     <div class="controls-panel">
-                        <div class="row class-row">
-                            <button class="btn class-btn attack" onclick="setClass('atk')">⚔️ Атака</button>
-                            <button class="btn class-btn defend" onclick="setClass('def')">🛡️ Захист</button>
-                            <button class="btn class-btn magic" onclick="setClass('mag')">🔮 Магія</button>
-                            <button class="btn class-btn archer" onclick="setClass('arc')">🏹 Лучник</button>
-                        </div>
-
-                        <div class="class-desc" id="class-desc">
-                            Оберіть клас після приєднання. Клас впливає на карту: атака, захист, магія або лук.
-                        </div>
-
                         <div class="row">
                             <button class="btn" onclick="joinGame()" id="btn-join">⚜️ Доєднатися до бою</button>
                             <button class="btn" onclick="drawCard()" id="btn-draw" disabled>🎴 Тягнути карту</button>
@@ -642,15 +611,9 @@
         let coinFlipping = false;
         let lastPlayersCount = 0;
         let victoryPlayed = false;
+        let gameStarted = false;
 
         const AVATARS = ['⚔️', '🛡️', '🔮', '👑', '🦁', '🐉', '🦊', '🐸', '🦅', '🐙', '🧙', '🥷', '🧝', '🧛'];
-
-        const CLASSES = {
-            atk: { name: 'Атака', emoji: '⚔️', desc: 'Атака: звичайна карта дає 18-26 шкоди. Супер удар 35-50.' },
-            def: { name: 'Захист', emoji: '🛡️', desc: 'Захист: +25% HP, карта захисту блокує удар, супер удар 20-30.' },
-            mag: { name: 'Магія', emoji: '🔮', desc: 'Магія: карта накладає ефект (підпал/заморозка/отрута). Супер 28-42.' },
-            arc: { name: 'Лучник', emoji: '🏹', desc: 'Лучник: карта пробиває щит і додає шкоду. Супер 30-45.' }
-        };
 
         function getRequiredPlayers() {
             if (currentMode === '1v1') return 2;
@@ -751,29 +714,13 @@
 
             window.Firebase.set(playerRef, {
                 name: myName, avatar: myAvatar, hp: currentMaxHp, maxHp: currentMaxHp,
-                class: 'atk', id: myId, joinedAt: Date.now(), mana: 0
+                id: myId, joinedAt: Date.now(), mana: 0
             });
 
             window.Firebase.remove(window.Firebase.ref(window.Firebase.db, 'gameState/waitingRoom/' + myId));
             window.Firebase.onDisconnect(playerRef).remove();
 
             addLog(`[Система] ${myName} вступив у бій!`);
-        }
-
-        function setClass(cls) {
-            if (!players[myId]) { addLog("⚠️ Спочатку натисніть «Доєднатися до бою»."); return; }
-            if (currentTurn !== myId && currentTurn !== null) { addLog("⚠️ Не можна міняти клас, коли не ваш хід!"); return; }
-
-            let hpValue = currentMaxHp;
-            if (cls === 'def') hpValue = Math.round(currentMaxHp * 1.25);
-
-            window.Firebase.update(
-                window.Firebase.ref(window.Firebase.db, 'gameState/players/' + myId),
-                { class: cls, maxHp: hpValue, hp: Math.min(players[myId].hp, hpValue) }
-            );
-
-            document.getElementById('class-desc').innerText = CLASSES[cls].desc;
-            addLog(`⚔️ ${myName} обрав клас: ${CLASSES[cls].name}`);
         }
 
         function surrender() {
@@ -785,6 +732,7 @@
         }
 
         function drawCard() {
+            if (!gameStarted) { addLog("⏳ Битва ще не почалась. Адмін має кинути монетку."); return; }
             if (!players[myId]) { addLog("⏳ Дочекайтеся приєднання до бою."); return; }
 
             const required = getRequiredPlayers();
@@ -798,6 +746,7 @@
         }
 
         function drawPower() {
+            if (!gameStarted) { addLog("⏳ Битва ще не почалась."); return; }
             if (!players[myId]) return;
             const p = players[myId];
             if ((p.mana || 0) < 10) { addLog("⚡ Недостатньо мани для супер-удару (потрібно 10)."); return; }
@@ -806,6 +755,7 @@
         }
 
         function skipTurn() {
+            if (!gameStarted) { addLog("⏳ Битва ще не почалась."); return; }
             if (!players[myId]) return;
             if (currentTurn !== myId) { addLog("⏳ Дочекайтеся свого ходу."); return; }
 
@@ -825,19 +775,13 @@
             const ids = Object.keys(players);
             const enemyId = ids.find(id => id !== playerId);
 
-            const cls = p.class || 'atk';
-            let baseDamage = 15;
-            if (cls === 'atk') baseDamage = 22;
-            if (cls === 'mag') baseDamage = 12;
-            if (cls === 'arc') baseDamage = 18;
-
             setTimeout(() => {
                 const roll = Math.random();
 
                 if (roll < 0.7) {
                     if (!enemyId) return;
                     const enemy = players[enemyId];
-                    const dmg = Math.max(5, Math.floor(Math.random() * baseDamage) + 5);
+                    const dmg = Math.floor(Math.random() * 15) + 8;
                     const newHp = Math.max(0, enemy.hp - dmg);
 
                     window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId), { hp: newHp });
@@ -867,14 +811,7 @@
             if (!enemyId) return;
 
             const enemy = players[enemyId];
-            const cls = p.class || 'atk';
-
-            let dmg;
-            if (cls === 'atk') dmg = Math.floor(Math.random() * 16) + 35;
-            else if (cls === 'def') dmg = Math.floor(Math.random() * 11) + 20;
-            else if (cls === 'arc') dmg = Math.floor(Math.random() * 16) + 30;
-            else dmg = Math.floor(Math.random() * 15) + 28;
-
+            const dmg = Math.floor(Math.random() * 20) + 30;
             const newHp = Math.max(0, enemy.hp - dmg);
 
             window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId), { hp: newHp });
@@ -920,14 +857,13 @@
                 const p = players[id];
                 const slotNum = index + 1;
                 const isMyTurn = id === currentTurn;
-                const classData = CLASSES[p.class] || CLASSES['atk'];
-                const avatarToShow = p.avatar || classData.emoji;
+                const avatarToShow = p.avatar || '⚔️';
 
                 const hpPercent = p.maxHp > 0 ? Math.max(0, Math.min(100, (p.hp / p.maxHp) * 100)) : 0;
 
                 document.getElementById(`slot-p${slotNum}`).innerHTML = `
                     <div class="player-block">
-                        <div class="player-circle ${isMyTurn ? 'my-turn' : ''}" data-class="${p.class}">
+                        <div class="player-circle ${isMyTurn ? 'my-turn' : ''}">
                             <div class="avatar-initial">${avatarToShow}</div>
                             <div class="circle-name">${p.name}</div>
                         </div>
@@ -992,13 +928,25 @@
                 btnSurrender.disabled = true;
             } else {
                 btnJoin.style.display = 'none';
-                btnDraw.disabled = !(enoughPlayers && myTurn);
-                btnPower.disabled = !(enoughPlayers && myTurn && (players[myId].mana || 0) >= 10);
-                btnSkip.disabled = !(enoughPlayers && myTurn);
+
+                if (!gameStarted) {
+                    btnDraw.disabled = true;
+                    btnPower.disabled = true;
+                    btnSkip.disabled = true;
+                } else {
+                    btnDraw.disabled = !(enoughPlayers && myTurn);
+                    btnPower.disabled = !(enoughPlayers && myTurn && (players[myId].mana || 0) >= 10);
+                    btnSkip.disabled = !(enoughPlayers && myTurn);
+                }
+
                 btnSurrender.disabled = false;
             }
 
-            if (myTurn && inBattle) {
+            if (!gameStarted) {
+                ind.innerText = "Очікування старту (адмін кине монетку)";
+                ind.style.color = "#ffaa00";
+                ind.style.borderColor = "#ffaa00";
+            } else if (myTurn && inBattle) {
                 ind.innerText = "⚔️ ВАШ ХІД!";
                 ind.style.color = "#00ff88";
                 ind.style.borderColor = "#00ff88";
@@ -1041,11 +989,14 @@
             timerInterval = null;
         }
 
-        /* ===== МОНЕТКА (ВИПРАВЛЕНО) ===== */
-        function startCoinFlip() {
+        function runCoinFlipFromDB() {
             if (coinFlipping) return;
+
             const ids = Object.keys(players).filter(id => players[id].hp > 0);
-            if (ids.length < 2) return;
+            if (ids.length < 2) {
+                addLog("⚠️ Для монетки потрібно щонайменше 2 гравці.");
+                return;
+            }
 
             coinFlipping = true;
             const overlay = document.getElementById('coin-overlay');
@@ -1066,13 +1017,15 @@
             setTimeout(() => {
                 text.innerText = `🎯 Першим ходить: ${winnerName}`;
 
-                // Встановлюємо хід ТІЛЬКИ після завершення монетки
+                gameStarted = true;
+
                 window.Firebase.update(
                     window.Firebase.ref(window.Firebase.db, 'gameState'),
-                    { currentTurn: winnerId }
+                    { currentTurn: winnerId, coinRequested: false, gameStarted: true }
                 );
 
-                addLog(`🪙 Монетка вирішила: першим ходить ${winnerName}`);
+                addLog(`🪙 Монетка вирішила: першим ходить ${winnerName}. БИТВА ПОЧАЛАСЯ!`);
+                startTimer();
 
                 setTimeout(() => {
                     overlay.style.display = 'none';
@@ -1081,7 +1034,6 @@
             }, 2000);
         }
 
-        /* ===== FIREBASE ===== */
         window.initGameWithFirebase = function() {
             if (!window.Firebase) {
                 setTimeout(window.initGameWithFirebase, 100);
@@ -1098,6 +1050,8 @@
                         players: {},
                         waitingRoom: {},
                         currentTurn: null,
+                        gameStarted: false,
+                        coinRequested: false,
                         settings: { maxHp: 200, timeLimit: 600, mode: '2v2' },
                         log: [{ text: "Гра створена! Очікування гравців...", time: Date.now() }]
                     });
@@ -1107,6 +1061,7 @@
                 const oldPlayers = players;
                 players = data.players || {};
                 waitingRoom = data.waitingRoom || {};
+                gameStarted = data.gameStarted === true;
 
                 if (data.settings) {
                     currentMaxHp = data.settings.maxHp || 200;
@@ -1151,9 +1106,8 @@
                 const required = getRequiredPlayers();
                 const count = Object.keys(players).length;
 
-                // Запуск монетки як тільки набралась потрібна кількість гравців і ще немає ходу
-                if (count === required && !currentTurn && !coinFlipping) {
-                    startCoinFlip();
+                if (data.coinRequested && !coinFlipping) {
+                    runCoinFlipFromDB();
                 }
 
                 if (count > lastPlayersCount && count < required && count > 0) {
@@ -1161,16 +1115,16 @@
                 }
                 lastPlayersCount = count;
 
-                if (count === required && !timerInterval) {
+                if (gameStarted && count >= required && !timerInterval) {
                     startTimer();
                 }
 
-                if (count < required && timerInterval) {
+                if ((!gameStarted || count < required) && timerInterval) {
                     stopTimer();
                 }
 
                 const alive = Object.keys(players).filter(id => players[id].hp > 0);
-                if (alive.length === 1 && Object.keys(players).length >= getRequiredPlayers()) {
+                if (alive.length === 1 && Object.keys(players).length >= getRequiredPlayers() && gameStarted) {
                     const winner = players[alive[0]];
 
                     document.getElementById('turn-indicator').innerText = `👑 Переможець: ${winner.name}`;
