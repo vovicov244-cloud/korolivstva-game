@@ -130,13 +130,13 @@
             align-items: center;
         }
 
-        /* ===== ІГРОВЕ ПОЛЕ ===== */
+        /* ===== ІГРОВЕ ПОЛЕ (ЗБІЛЬШЕНО) ===== */
         #game-wrapper {
             width: 1920px;
             height: 1080px;
-            transform: scale(0.62);
+            transform: scale(0.78);
             transform-origin: top center;
-            margin-bottom: -230px;
+            margin-bottom: -150px;
         }
 
         #game-container {
@@ -204,7 +204,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
             position: relative;
         }
 
@@ -250,31 +250,36 @@
             50% { transform: scale(1.05); }
         }
 
+        /* ===== HP ЛІНІЯ (БІЛЬША) ===== */
         .hp-mini {
-            width: 120px;
+            width: 150px;
             text-align: center;
-            margin-top: 6px;
+            margin-top: 10px;
         }
 
         .hp-mini-bar {
             width: 100%;
-            height: 12px;
+            height: 26px;
             background: #0a0500;
-            border: 1px solid #8b6914;
-            border-radius: 6px;
+            border: 2px solid #8b6914;
+            border-radius: 8px;
             overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.9);
         }
 
         .hp-mini-fill {
             height: 100%;
             background: linear-gradient(90deg, #ff4444, #ff8888);
             transition: width 0.3s;
+            box-shadow: 0 0 12px rgba(255, 68, 68, 0.7);
         }
 
         .hp-mini-text {
-            font-size: 11px;
+            font-size: 17px;
             color: #ffd700;
-            margin-top: 2px;
+            margin-top: 4px;
+            font-weight: 900;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
         }
 
         .vs-area {
@@ -331,7 +336,7 @@
             color: #f4e4c1;
         }
 
-        /* ===== ПАНЕЛЬ КЕРУВАННЯ (ВСЕРЕДИНІ ГРИ) ===== */
+        /* ===== ПАНЕЛЬ КЕРУВАННЯ ===== */
         .controls-panel {
             width: 100%;
             padding: 10px 16px;
@@ -507,8 +512,9 @@
             .player-circle { width: 72px; height: 72px; }
             .avatar-initial { font-size: 26px; }
             .circle-name { font-size: 9px; bottom: -18px; padding: 2px 5px; }
-            .hp-mini { width: 72px; }
-            .hp-mini-text { font-size: 9px; }
+            .hp-mini { width: 84px; }
+            .hp-mini-bar { height: 16px; }
+            .hp-mini-text { font-size: 13px; }
 
             .vs-shield { width: 55px; height: 65px; margin-bottom: 8px; }
             .vs-text { font-size: 22px; }
@@ -584,7 +590,6 @@
                         <div>📜 Підключення до сервера...</div>
                     </div>
 
-                    <!-- ПАНЕЛЬ КЕРУВАННЯ ТЕПЕР ВСЕРЕДИНІ ГРИ -->
                     <div class="controls-panel">
                         <div class="row class-row">
                             <button class="btn class-btn attack" onclick="setClass('atk')">⚔️ Атака</button>
@@ -647,7 +652,6 @@
         let gameTimeLeft = 600;
         let timerInterval = null;
         let coinFlipping = false;
-        let lastPlayersSnapshot = {};
         let lastPlayersCount = 0;
         let victoryPlayed = false;
 
@@ -1238,6 +1242,7 @@
                 const required = getRequiredPlayers();
                 const count = Object.keys(players).length;
 
+                // Виправлено: запуск монетки також після 2 гравців у 1v1 і взагалі коли count === required
                 if (count === required && !currentTurn && !coinFlipping) {
                     startCoinFlip();
                 }
