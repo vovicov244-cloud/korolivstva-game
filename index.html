@@ -420,6 +420,15 @@
             animation: cardAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
+        .card-popup .card-name {
+            position: absolute;
+            bottom: -24px;
+            font-size: 12px;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+            white-space: nowrap;
+        }
+
         #coin-overlay {
             display: none;
             position: fixed;
@@ -613,6 +622,8 @@
         let victoryPlayed = false;
         let gameStarted = false;
 
+        let lastDrawClick = 0;
+
         const AVATARS = ['⚔️', '🛡️', '🔮', '👑', '🦁', '🐉', '🦊', '🐸', '🦅', '🐙', '🧙', '🥷', '🧝', '🧛'];
 
         function getRequiredPlayers() {
@@ -714,7 +725,7 @@
 
             window.Firebase.set(playerRef, {
                 name: myName, avatar: myAvatar, hp: currentMaxHp, maxHp: currentMaxHp,
-                id: myId, joinedAt: Date.now(), mana: 0
+                id: myId, joinedAt: Date.now(), mana: 0, team: 0
             });
 
             window.Firebase.remove(window.Firebase.ref(window.Firebase.db, 'gameState/waitingRoom/' + myId));
@@ -732,6 +743,12 @@
         }
 
         function drawCard() {
+            const now = Date.now();
+            if (now - lastDrawClick < 1500) {
+                addLog("⛔ НЕ СПАМ!");
+                return;
+            }
+
             if (!gameStarted) { addLog("⏳ Битва ще не почалась. Адмін має кинути монетку."); return; }
             if (!players[myId]) { addLog("⏳ Дочекайтеся приєднання до бою."); return; }
 
@@ -742,6 +759,8 @@
             }
 
             if (currentTurn !== myId) { addLog("⏳ Дочекайтеся свого ходу."); return; }
+
+            lastDrawClick = now;
             playCard(myId);
         }
 
@@ -769,16 +788,29 @@
             const p = players[playerId];
             if (!p) return;
 
-            showCardAnimation(playerId, '🎴');
+            const roll = Math.random();
+            let cardName = '';
+            let cardEmoji = '🎴';
+
+            if (roll < 0.65) {
+                cardName = 'Атака';
+                cardEmoji = '🗡️';
+            } else if (roll < 0.85) {
+                cardName = 'Зілля';
+                cardEmoji = '🧪';
+            } else {
+                cardName = 'Захист';
+                cardEmoji = '🛡️';
+            }
+
+            showCardAnimation(playerId, cardEmoji, cardName);
             playSound('card');
 
             const ids = Object.keys(players);
             const enemyId = ids.find(id => id !== playerId);
 
             setTimeout(() => {
-                const roll = Math.random();
-
-                if (roll < 0.7) {
+                if (cardEmoji === '🗡️') {
                     if (!enemyId) return;
                     const enemy = players[enemyId];
                     const dmg = Math.floor(Math.random() * 15) + 8;
@@ -789,13 +821,18 @@
                     const newMana = Math.min(10, (p.mana || 0) + 1);
                     window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { mana: newMana });
 
-                    addLog(`🗡️ ${p.name} вдарив ${enemy.name} на ${dmg} HP!`);
+                    addLog(`🗡️ ${p.name} вдарив ${enemy.name} на ${dmg} HP! (+1 сила)`);
                     if (newHp <= 0) addLog(`💀 ${enemy.name} загинув!`);
-                } else {
+
+                } else if (cardEmoji === '🧪') {
                     const heal = 20;
                     const newHp = Math.min(p.maxHp, p.hp + heal);
                     window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { hp: newHp });
                     addLog(`🧪 ${p.name} вилікувався на ${heal} HP!`);
+
+                } else if (cardEmoji === '🛡️') {
+                    addLog(`🛡️ ${p.name} активував захист!`);
+                    window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { shield: true });
                 }
 
                 nextTurnAfterAction(playerId);
@@ -811,15 +848,15 @@
             if (!enemyId) return;
 
             const enemy = players[enemyId];
-            const dmg = Math.floor(Math.random() * 20) + 30;
+            const dmg = Math.floor((Math.random() * 20 + 30) * 1.3);
             const newHp = Math.max(0, enemy.hp - dmg);
 
             window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + enemyId), { hp: newHp });
             window.Firebase.update(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + playerId), { mana: 0 });
 
-            showCardAnimation(playerId, '⚡');
+            showCardAnimation(playerId, '⚡', '!карта+');
             playSound('damage');
-            addLog(`⚡ ${p.name} використав СУПЕР-УДАР на ${enemy.name}: ${dmg} шкоди!`);
+            addLog(`⚡ ${p.name} використав СУПЕР-УДАР (!карта+) на ${enemy.name}: ${dmg} шкоди!`);
             if (newHp <= 0) addLog(`💀 ${enemy.name} загинув!`);
 
             setTimeout(() => nextTurnAfterAction(playerId), 600);
@@ -893,17 +930,17 @@
             setTimeout(() => animEl.remove(), 1200);
         }
 
-        function showCardAnimation(playerId, emoji) {
+        function showCardAnimation(playerId, emoji, name) {
             const playerIndex = Object.keys(players).indexOf(playerId) + 1;
             const slot = document.getElementById(`slot-p${playerIndex}`);
             if (!slot) return;
 
             const cardEl = document.createElement('div');
             cardEl.className = 'card-popup';
-            cardEl.innerText = emoji;
+            cardEl.innerHTML = `${emoji}<div class="card-name">${name || ''}</div>`;
             slot.appendChild(cardEl);
 
-            setTimeout(() => cardEl.remove(), 1000);
+            setTimeout(() => cardEl.remove(), 1200);
         }
 
         function updateTurnUI() {
@@ -1136,6 +1173,9 @@
                         playSound('victory');
                         addLog(`👑 ${winner.name} ПЕРЕМІГ!`);
                         stopTimer();
+
+                        // Видаляємо переможця з гри (він виходить)
+                        window.Firebase.remove(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + alive[0]));
                     }
                 } else {
                     victoryPlayed = false;
