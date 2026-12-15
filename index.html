@@ -749,7 +749,11 @@
                 return;
             }
 
-            if (!gameStarted) { addLog("⏳ Битва ще не почалась. Адмін має кинути монетку."); return; }
+            if (!gameStarted) {
+                addLog("⏳ Зачекайте, поки адмін підкине монетку!");
+                return;
+            }
+
             if (!players[myId]) { addLog("⏳ Дочекайтеся приєднання до бою."); return; }
 
             const required = getRequiredPlayers();
@@ -765,7 +769,7 @@
         }
 
         function drawPower() {
-            if (!gameStarted) { addLog("⏳ Битва ще не почалась."); return; }
+            if (!gameStarted) { addLog("⏳ Зачекайте, поки адмін підкине монетку!"); return; }
             if (!players[myId]) return;
             const p = players[myId];
             if ((p.mana || 0) < 10) { addLog("⚡ Недостатньо мани для супер-удару (потрібно 10)."); return; }
@@ -774,7 +778,7 @@
         }
 
         function skipTurn() {
-            if (!gameStarted) { addLog("⏳ Битва ще не почалась."); return; }
+            if (!gameStarted) { addLog("⏳ Зачекайте, поки адмін підкине монетку!"); return; }
             if (!players[myId]) return;
             if (currentTurn !== myId) { addLog("⏳ Дочекайтеся свого ходу."); return; }
 
@@ -980,7 +984,7 @@
             }
 
             if (!gameStarted) {
-                ind.innerText = "Очікування старту (адмін кине монетку)";
+                ind.innerText = "⏳ Очікування: адмін підкине монетку";
                 ind.style.color = "#ffaa00";
                 ind.style.borderColor = "#ffaa00";
             } else if (myTurn && inBattle) {
@@ -1174,14 +1178,12 @@
                         addLog(`👑 ${winner.name} ПЕРЕМІГ!`);
                         stopTimer();
 
-                        // Записуємо перемогу в Firebase
                         const winnerRef = window.Firebase.ref(window.Firebase.db, 'gameState/stats/' + winner.name);
                         window.Firebase.onValue(winnerRef, (snap) => {
                             const current = snap.val() || 0;
                             window.Firebase.set(winnerRef, current + 1);
                         }, { onlyOnce: true });
 
-                        // Видаляємо переможця з гри
                         window.Firebase.remove(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + alive[0]));
                     }
                 } else {
