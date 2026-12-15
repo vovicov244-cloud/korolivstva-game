@@ -1174,7 +1174,14 @@
                         addLog(`👑 ${winner.name} ПЕРЕМІГ!`);
                         stopTimer();
 
-                        // Видаляємо переможця з гри (він виходить)
+                        // Записуємо перемогу в Firebase
+                        const winnerRef = window.Firebase.ref(window.Firebase.db, 'gameState/stats/' + winner.name);
+                        window.Firebase.onValue(winnerRef, (snap) => {
+                            const current = snap.val() || 0;
+                            window.Firebase.set(winnerRef, current + 1);
+                        }, { onlyOnce: true });
+
+                        // Видаляємо переможця з гри
                         window.Firebase.remove(window.Firebase.ref(window.Firebase.db, 'gameState/players/' + alive[0]));
                     }
                 } else {
